@@ -1,7 +1,7 @@
 /* MAZE · archive: tiles, filters, case file (address: #project-<id>) */
 (function () {
   'use strict';
-  var P = window.MAZE_PROJECTS || [];
+  var P = (window.MAZE_PROJECTS || []).filter(function (p) { return !p.hidden; });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var grid = $('#grid'), overlay = $('#case'), body = $('#case-body'), opener = null;
@@ -9,20 +9,22 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function he(tag, cls, txt) { var e = el(tag, cls, txt); e.lang = 'he'; e.dir = 'rtl'; return e; }
 
-  // ---- tile visual: real images if provided, otherwise a typographic placeholder
+  // ---- tile visual: cover image, or tile frames (type C), or the first image; otherwise a typographic tile
+  function img(src, alt, cls) { var i = el('img', cls); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; return i; }
   function visual(p) {
     var v = el('span', 'vis v' + p.type);
-    if (p.images.length) {
-      p.images.slice(0, p.type === 'C' ? 4 : 1).forEach(function (im) {
-        var i = el('img'); i.src = im.src; i.alt = im.alt || ''; i.loading = 'lazy'; v.appendChild(i);
+    var pics = p.cover ? [p.cover] : (p.tile && p.tile.length ? p.tile : p.images);
+    if (pics && pics.length) {
+      pics.slice(0, p.type === 'C' ? 4 : 1).forEach(function (im) {
+        var i = img(im.src, im.alt);
+        if (im.pos) i.style.objectPosition = im.pos;
+        v.appendChild(i);
       });
       return v;
     }
     v.setAttribute('aria-hidden', 'true');
-    if (p.soon) { v.appendChild(el('b', 'giant', p.n)); v.appendChild(el('em', 'pend', 'COMING SOON')); return v; }
-    if (p.type === 'C') { for (var k = 1; k <= 4; k++) v.appendChild(el('i', 'strip', 'V' + k)); }
-    else if (p.type === 'D') { v.appendChild(el('b', 'giant', p.title.toUpperCase())); }
-    else { v.appendChild(el('b', 'giant', p.n)); v.appendChild(el('em', 'pend', 'IMAGES COMING SOON')); }
+    if (p.type === 'D') v.appendChild(el('b', 'giant', p.title.toUpperCase()));
+    else v.appendChild(el('b', 'giant', p.n));
     return v;
   }
 
@@ -72,21 +74,56 @@
   filter('all');
 
   // ---- case file
+  // A section is either the old pair ['Title', 'text'] or
+  // { h, text, layout: 'full' | 'row' | 'panel', images: [{ src, alt, bg, narrow }] }
+  function sectionImages(s) {
+    var list = s.images || [], layout = s.layout || 'full';
+    if (!list.length) return null;
+    if (layout === 'row') {
+      var row = el('div', 'cs-row');
+      list.forEach(function (im) {
+        var f = el('figure', 'cs-fig'), i = img(im.src, im.alt);
+        // equal heights: each picture takes width in proportion to its shape
+        i.addEventListener('load', function () { if (i.naturalHeight) f.style.setProperty('--ar', (i.naturalWidth / i.naturalHeight).toFixed(3)); });
+        f.appendChild(i); row.appendChild(f);
+      });
+      return row;
+    }
+    var wrap = el('div', 'cs-stack');
+    list.forEach(function (im) {
+      if (layout === 'panel') {
+        var pn = el('div', 'cs-panel'); pn.style.background = im.bg || 'var(--navy)';
+        pn.appendChild(img(im.src, im.alt)); wrap.appendChild(pn);
+      } else {
+        var f = el('figure', 'cs-fig' + (im.narrow ? ' narrow' : ''));
+        f.appendChild(img(im.src, im.alt)); wrap.appendChild(f);
+      }
+    });
+    return wrap;
+  }
   function render(p) {
     body.textContent = '';
-    $('#h-case').textContent = p.n + ' - ' + p.title;
+    $('#h-case').textContent = p.n + ' · ' + p.title;
     body.appendChild(el('p', 'tech', p.label.toUpperCase()));
-    var art = he('div', 'he-block');
-    art.appendChild(he('p', 'he-lead', p.desc));
-    (p.sections || []).forEach(function (s) { art.appendChild(he('h3', null, s[0])); art.appendChild(he('p', null, s[1])); });
-    body.appendChild(art);
-    if (p.images.length) p.images.forEach(function (im) { var i = el('img', 'detail-img'); i.src = im.src; i.alt = im.alt || ''; i.loading = 'lazy'; body.appendChild(i); });
-    else body.appendChild(el('div', 'ph', 'IMAGES COMING SOON'));
-    if (p.deliverables.length) {
+    var lead = p.lead || p.desc;
+    if (lead) body.appendChild(he('p', 'he case-lead', lead));
+    var used = {};
+    (p.sections || []).forEach(function (s) {
+      if (Array.isArray(s)) s = { h: s[0], text: s[1] };
+      var sec = el('section', 'cs cs--' + (s.layout || 'text'));
+      if (s.h) sec.appendChild(el('h3', 'cs-h', s.h));
+      if (s.text) sec.appendChild(he('p', 'he', s.text));
+      (s.images || []).forEach(function (im) { used[im.src] = true; });
+      var pics = sectionImages(s); if (pics) sec.appendChild(pics);
+      body.appendChild(sec);
+    });
+    var rest = (p.images || []).filter(function (im) { return !used[im.src]; });
+    if (rest.length) { var r = sectionImages({ images: rest, layout: 'full' }); body.appendChild(r); }
+    if (p.deliverables && p.deliverables.length) {
       body.appendChild(el('p', 'tech', 'DELIVERABLES'));
       var d = el('ul', 'dl'); p.deliverables.forEach(function (x) { d.appendChild(el('li', null, x)); }); body.appendChild(d);
     }
-    var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#contact'; body.appendChild(cta);
+    var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#cform'; body.appendChild(cta);
   }
   function open(p) {
     render(p);

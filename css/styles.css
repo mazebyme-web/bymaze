@@ -107,7 +107,8 @@ img,svg{max-width:100%}
 .tile.soon>.soon-box{border-style:dashed;border-color:var(--line)}
 .tA{grid-column:span 2;grid-row:span 2}.tB{grid-column:span 1;grid-row:span 2}.tC{grid-column:span 2}.tD{grid-column:span 1;grid-row:span 2}
 .vis{position:absolute;inset:0;display:block;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.vis img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.vC img{flex:1 1 0;min-width:0;height:100%;object-fit:contain;background:#1B1E1F}
 .vA{background:var(--navy)}.vB{background:var(--umber)}.vC{background:var(--bg);display:flex;gap:.4rem;padding:.6rem .6rem 4.5rem}.vD{background:var(--accent)}
 .soon .vis{background:none}
 .giant{position:absolute;font-weight:900;letter-spacing:-.04em;line-height:.8;pointer-events:none}
@@ -133,6 +134,9 @@ img,svg{max-width:100%}
   .tA{grid-column:span 4}.tB{grid-column:span 2}.tC{grid-column:span 4}.tD{grid-column:span 2}
   .tB .meta{inset-inline:auto;inset-inline-start:0;margin:0;max-width:85%}}
 
+.tile.cta{grid-column:span 2;grid-row:span 1}
+@media(min-width:600px){.tile.cta{grid-column:span 4}}
+@media(min-width:960px){.tile.cta{grid-column:span 2;grid-row:span 3}}
 .cta-box{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1rem;background:var(--ink);color:var(--bg);text-decoration:none;border:1px solid var(--ink);border-top:6px solid var(--accent);transition:background .25s}
 .cta-box .tech{color:var(--bg)}
 .cta-ttl{font-weight:900;font-size:clamp(1.3rem,3vw,2.2rem);line-height:1;letter-spacing:-.02em}
@@ -142,13 +146,24 @@ img,svg{max-width:100%}
 /* ---- 8 · case file ---- */
 .case{position:fixed;inset:0;z-index:12;background:var(--bg);overflow:auto;overscroll-behavior:contain}
 .case[hidden]{display:none}
-.case-in{max-width:46rem;margin:0 auto;padding:calc(2rem + env(safe-area-inset-top,0px)) var(--pad) 4rem;display:flex;flex-direction:column;gap:1.25rem}
+.case-in{max-width:62rem;margin:0 auto;padding:calc(2rem + env(safe-area-inset-top,0px)) var(--pad) 4rem;display:flex;flex-direction:column;gap:1.25rem}
 .case .close{align-self:flex-start}
-.he-block{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
-.he-block h3{font-size:1.4rem;font-weight:900;margin:1.25rem 0 0;text-align:right}
-.he-block p{margin:0;color:var(--sand);text-align:right;max-width:36rem}
-.he-lead{font-size:1.25rem;color:var(--ink)!important}
-.ph{display:grid;place-items:center;aspect-ratio:16/9;border:1px dashed var(--line);color:var(--sand);font:600 .75rem var(--font);letter-spacing:.16em}
+.case-lead{font-size:1.35rem!important;color:var(--ink)!important;max-width:40rem!important}
+.cs{display:flex;flex-direction:column;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--umber)}
+.cs-h{margin:0;font:900 clamp(1.1rem,2.4vw,1.5rem)/1.1 var(--font);letter-spacing:.02em}
+.cs-stack{display:flex;flex-direction:column;gap:.75rem}
+.cs-fig{margin:0}
+.cs-fig img,.cs-panel img{display:block;width:100%;height:auto}
+.cs-fig.narrow{max-width:24rem;margin-inline:auto;width:100%}
+.cs-panel{display:grid;place-items:center;padding:clamp(2rem,8vw,5rem)}
+.cs-panel img{max-width:34rem}
+.cs-row{display:flex;gap:.6rem;align-items:flex-start}
+.cs-row .cs-fig{flex:var(--ar,1) 1 0;min-width:0}
+@media(max-width:599px){
+  .cs-row{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .cs-row::-webkit-scrollbar{display:none}
+  .cs-row .cs-fig{flex:0 0 70%;scroll-snap-align:start}
+}
 .dl{margin:0;padding-inline-start:1.1rem;color:var(--sand)}
 .detail-img{width:100%;height:auto;display:block}
 
@@ -302,3 +317,4 @@ img.portrait{border:0;display:block}
     background:var(--ink);color:var(--bg);font:600 .9rem var(--font);letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
   .foot{padding-bottom:6rem}
 }
+#case-body{display:flex;flex-direction:column;gap:1.5rem}
