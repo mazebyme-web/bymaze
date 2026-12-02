@@ -123,19 +123,31 @@
       body.appendChild(el('p', 'tech', 'DELIVERABLES'));
       var d = el('ul', 'dl'); p.deliverables.forEach(function (x) { d.appendChild(el('li', null, x)); }); body.appendChild(d);
     }
+    var ask = { branding: 'רוצים מיתוג כזה לעסק שלכם?', digital: 'רוצים משהו כזה לעסק שלכם?', print: 'רוצים משהו כזה לעסק שלכם?' }[(p.cats || [])[0]];
+    if (ask) body.appendChild(he('p', 'he cs-ask', ask));
     var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#cform'; body.appendChild(cta);
+    cta.addEventListener('click', function () { if (p.services && p.services.length && window.MAZE_SERVICE) window.MAZE_SERVICE(p.services[0]); });
   }
+  var M = function () { return window.MAZE_MOTION || { caseOpen: function (o) { o.hidden = false; }, caseClose: function (o, r, d) { o.hidden = true; if (d) d(); } }; };
+  var closing = false;
   function open(p) {
     render(p);
     opener = $('button[data-id="' + p.id + '"]', grid);
-    overlay.hidden = false; document.body.style.overflow = 'hidden'; overlay.scrollTop = 0;
+    closing = false;
+    if (overlay.hidden) M().caseOpen(overlay, opener ? opener.getBoundingClientRect() : null);
+    document.body.style.overflow = 'hidden'; overlay.scrollTop = 0;
     document.title = p.title + ' | MAZE';
     $('.close', overlay).focus();
   }
-  function close(restore) {
-    if (overlay.hidden) return;
-    overlay.hidden = true; document.body.style.overflow = '';
-    if (restore && opener) opener.focus({ preventScroll: true });
+  function close(restore, then) {
+    if (overlay.hidden || closing) { if (then) then(); return; }
+    closing = true;
+    M().caseClose(overlay, opener ? opener.getBoundingClientRect() : null, function () {
+      closing = false;
+      document.body.style.overflow = '';
+      if (restore && opener) opener.focus({ preventScroll: true });
+      if (then) then();
+    });
   }
 
   grid.addEventListener('click', function (e) {
@@ -143,7 +155,7 @@
     location.hash = '#project-' + encodeURIComponent(b.dataset.id);
   });
   document.addEventListener('keydown', function (e) {
-    if (overlay.hidden) return;
+    if (overlay.hidden || closing) return;
     if (e.key === 'Escape') { leave(); }
     if (e.key === 'Tab') {
       var f = $$('a,button', overlay), first = f[0], last = f[f.length - 1];
@@ -169,9 +181,8 @@
       history.replaceState(null, '', '#archive');
     }
     if (!overlay.hidden) {
-      close(false);
       var target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
+      close(false, function () { if (target) target.scrollIntoView(); });
     }
     document.title = 'MAZE - Graphic Design & Branding Studio | סטודיו לעיצוב ומיתוג';
   }

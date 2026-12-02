@@ -30,13 +30,22 @@
 
   // ---------- Headlines: always exactly two lines ----------
   // Headlines with class "fit" always keep their two lines, as large as fits (max 144px).
+  // Re-measured whenever a line changes width (fonts loading, motion wrappers, resizing).
   function fitHeadline() {
     $$('.big.fit').forEach(function (fit) {
       var box = fit.parentNode.clientWidth;
-      fit.style.fontSize = '100px';
       var w = Math.max.apply(null, $$('.ln', fit).map(function (l) { return l.offsetWidth; }));
-      fit.style.fontSize = Math.min(144, Math.floor(100 * box / w * 0.98)) + 'px';
+      if (!box || !w) return;
+      var cur = parseFloat(getComputedStyle(fit).fontSize);
+      var size = Math.min(144, Math.floor(cur * box / w * 0.98));
+      // shrink when a line overflows, grow only by 2px or more (prevents flip-flopping)
+      if ((w > box && size < cur) || size - cur >= 2) fit.style.fontSize = size + 'px';
     });
+  }
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { fitHeadline(); });
+    $$('.big.fit .ln').forEach(function (l) { ro.observe(l); });
+    $$('.big.fit').forEach(function (f) { ro.observe(f.parentNode); });
   }
   fitHeadline();
   addEventListener('resize', fitHeadline);
@@ -107,14 +116,7 @@
     var wf = $('#wa-float'); wf.hidden = false; wf.href = 'https://wa.me/' + WHATSAPP_NUMBER;
   }
 
-  svcs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      svcs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      form.msg.value = 'שלום, אני מתעניין/ת ב: ' + b.dataset.svc + '\n';
-      if (matchMedia('(max-width: 899px)').matches) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      form.msg.focus({ preventScroll: true });
-    });
-  });
+  // choosing a service: js/respond.js
 
   function say(t, ok) { note.textContent = t; note.classList.toggle('ok', !!ok); }
 

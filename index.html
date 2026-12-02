@@ -18,12 +18,24 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<script>
+  document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  // motion layer: only when the visitor has not asked for reduced motion; safety net if motion.js fails to load
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion');
+    setTimeout(function () { if (!window.MAZE_MOTION) document.documentElement.classList.remove('motion'); }, 3000);
+  }
+  // returning visitor: the Gate kicker says WELCOME BACK. (set before the first paint, so nothing jumps)
+  try { if (localStorage.getItem('maze-visit-v1')) document.documentElement.classList.add('returning'); else localStorage.setItem('maze-visit-v1', '1'); } catch (e) {}
+</script>
 <link rel="stylesheet" href="https://use.typekit.net/yet5abx.css">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/projects.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/maze-bg.js" defer></script>
 <script src="js/archive.js" defer></script>
 <script src="js/lab.js" defer></script>
+<script src="js/respond.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"MAZE","description":"Independent graphic design and branding studio","email":"mazebyme@gmail.com","areaServed":"IL","sameAs":["https://instagram.com/bymazedesign"]}
@@ -47,13 +59,18 @@
 <!-- 01 · THE GATE -->
 <section id="gate" class="room" data-room="gate" aria-labelledby="h-gate">
   <div class="tech-row" aria-hidden="true"><span>N° 001 · THE GATE</span><span>GRAPHIC DESIGN / BRANDING / WEB</span><span>ISRAEL · 2026</span></div>
-  <p class="kicker">MAZE - graphic design &amp; branding studio</p>
+  <p class="kicker"><span class="k-new">MAZE - graphic design &amp; branding studio</span><span class="k-back">WELCOME BACK.</span></p>
   <div class="reveal-wrap" id="reveal">
     <p class="under" aria-hidden="true">BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT</p>
     <h1 id="h-gate" class="big fit"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span>DOORS.</span></span></h1>
   </div>
   <p class="he" lang="he" dir="rtl">מיתוג, אתרים ותוכן לעסקים קטנים, כדי שייראו מקצועיים מהרגע הראשון.</p>
-  <ol class="index-row" aria-hidden="true"><li>01 BRANDING</li><li>02 DIGITAL</li><li>03 PRINT</li></ol>
+  <ol class="index-row" id="ix" aria-label="Services">
+    <li><button type="button" data-cat="branding" aria-controls="ix-out">01 BRANDING</button></li>
+    <li><button type="button" data-cat="digital" aria-controls="ix-out">02 DIGITAL</button></li>
+    <li><button type="button" data-cat="print" aria-controls="ix-out">03 PRINT</button></li>
+  </ol>
+  <div class="ix-out" id="ix-out" aria-live="polite"></div>
   <div class="row">
     <a class="btn solid" href="#archive">SEE THE WORK</a>
     <a class="btn" href="#cform">LET’S TALK</a>
@@ -166,6 +183,7 @@
       <label>ספרו בקצרה על הפרויקט<textarea name="msg" rows="5" required></textarea></label>
       <button type="submit" class="btn solid" id="send">שליחה</button>
       <p id="form-note" class="form-note" role="status">אפשר לבחור שירות מהרשימה, או פשוט לכתוב.</p>
+      <p class="svc-rel" id="svc-rel"></p>
       <p class="form-direct">או כתבו ישירות: <a href="mailto:mazebyme@gmail.com">mazebyme@gmail.com</a></p>
     </form>
   </div>

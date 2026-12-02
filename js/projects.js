@@ -2,6 +2,8 @@
    To add a project: copy one object, change the fields, put images in assets/projects/<id>/.
 
    cats:   any of 'branding', 'digital', 'print' (the archive filters)
+   services: [numbers] -> the services (01-06 in the contact list) this project shows.
+             Choosing one of them in the contact list offers a link to this project.
    type:   layout of the archive card
              A  featured case (large)   B  single deliverable (tall)
              C  digital set (wide)      D  typographic / experimental
@@ -22,7 +24,7 @@
    notes:  internal reminders for you. Never shown on the site. */
 window.MAZE_PROJECTS = [
   {
-    id: 'law-firm', n: '01', type: 'A', cats: ['branding', 'digital'],
+    id: 'law-firm', n: '01', type: 'A', cats: ['branding', 'digital'], services: [1, 2, 3, 4],
     title: 'Law firm · Full identity',
     label: 'Branding · Photography · Social · Website',
     desc: 'מיתוג מלא לעורכת דין: לוגו, שפה גרפית, יום צילום, סושיאל, כרטיס ביקור דיגיטלי ודף נחיתה.',
@@ -68,7 +70,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '02', type: 'C', cats: ['digital'],
+    id: 'law-banner', n: '02', type: 'C', cats: ['digital'], services: [],
     title: 'G’an Law · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',

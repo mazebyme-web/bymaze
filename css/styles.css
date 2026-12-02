@@ -22,6 +22,8 @@
 
 /* ---- 2 · base ---- */
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,.room{overflow-x:clip}
 html{scroll-padding-top:var(--bar)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--font);-webkit-text-size-adjust:100%}
@@ -37,7 +39,7 @@ img,svg{max-width:100%}
 .big{font-weight:900;font-size:clamp(2.8rem,12.5vw,9rem);line-height:.92;letter-spacing:-.03em;margin:0}
 .big span{display:inline-block}
 .big .ln{display:block;width:max-content;max-width:none;white-space:nowrap}
-.big span:not(.ln):not(.hl):nth-child(even){color:var(--sand)}
+.big span:not(.ln):not(.hl):not(.w):not(.wi):nth-child(even){color:var(--sand)}
 .big .hl,.mid .hl{color:var(--accent-text)}
 .mid{font-weight:900;font-size:clamp(2rem,6vw,4rem);letter-spacing:-.02em;margin:0;line-height:1}
 .kicker{margin:0;color:var(--sand);font-weight:600;letter-spacing:.04em}
@@ -99,7 +101,7 @@ img,svg{max-width:100%}
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(8.5rem,38vw,12rem);grid-auto-flow:dense}
 .tile{position:relative;min-width:0}
 .tile[hidden]{display:none}
-.tile.in{animation:tin .45s cubic-bezier(.2,.8,.2,1)}
+.tile.in{animation:tin .45s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .tile>button,.tile>.soon-box{all:unset;box-sizing:border-box;position:absolute;inset:0;display:block;overflow:hidden;border:1px solid var(--sand);color:var(--ink)}
 .tile>button{cursor:pointer}
@@ -308,7 +310,9 @@ img.portrait{border:0;display:block}
 .tap{position:fixed;z-index:100;width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;animation:tap .5s ease-out forwards}
 @keyframes tap{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
 .btn,.svc button,.tile>button,.filters button,.ig-profile{transition:transform .12s,background .2s,color .2s,border-color .2s}
-.btn:active,.svc button:active,.filters button:active,.ig-profile:active{transform:scale(.96)}
+.svc button:active,.filters button:active,.ig-profile:active{transform:scale(.96)}
+.btn{transform:translate(var(--mx,0px),var(--my,0px))}
+.btn:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.96)}
 
 /* WhatsApp button fixed at the bottom on mobile (appears once a number is set) */
 .wa-float{display:none}
@@ -318,3 +322,55 @@ img.portrait{border:0;display:block}
   .foot{padding-bottom:6rem}
 }
 #case-body{display:flex;flex-direction:column;gap:1.5rem}
+
+/* ---- 15 · motion layer (only with class .motion; reduced motion never gets it) ---- */
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.motion:not(.m-ready) #gate .tech-row,.motion:not(.m-ready) #h-gate,.motion:not(.m-ready) #gate > .he,.motion:not(.m-ready) #gate > .index-row,.motion:not(.m-ready) #gate > .row{opacity:0}
+.motion .w{display:inline-block;clip-path:inset(-.3em -.3em 0 -.3em)}
+.motion .wi{display:inline-block;transform:translateY(110%)}
+.motion .is-in .wi{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.motion .m-done .w{clip-path:none}
+.motion .m-up{opacity:0;transform:translateY(12px)}
+.motion .m-up.is-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.motion .m-tile:not(.in-view){opacity:0}
+.m-skip #gate .wi,.m-skip #gate .m-up{transition:none!important}
+.dc{position:relative}
+.dc-real{color:transparent}
+.dc-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s}
+
+/* ---- 16 · live maze background ---- */
+.maze-bg{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
+main,.foot{position:relative}
+
+/* ---- 19 · strips over the maze: each section is a translucent dark panel, the gaps show the maze ---- */
+main{display:flex;flex-direction:column;gap:clamp(2.5rem,7vw,5rem)}
+.room{background:rgba(43,47,48,.88);border-bottom:0}
+.foot{background:rgba(43,47,48,.88)}
+
+/* ---- 20 · the services row responds (js/respond.js) ---- */
+.index-row{padding:0;align-items:center}
+.index-row button{font:inherit;letter-spacing:inherit;color:var(--sand);background:none;border:0;padding:0 .1rem;min-height:44px;cursor:pointer;transition:color .2s}
+.index-row button:hover,.index-row button[aria-expanded=true]{color:var(--ink)}
+.index-row button[aria-expanded=true]{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.4em}
+.index-row button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ix-out{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;min-height:44px;margin-top:-.25rem}
+.ix-out>*{opacity:0;transition:opacity .25s ease}
+.ix-out.on>*{opacity:1}
+.ix-out img{width:3.5rem;height:2.5rem;object-fit:cover;border:1px solid var(--umber)}
+.ix-out p{margin:0;color:var(--ink);font-size:.95rem}
+.ix-go{display:inline-flex;align-items:center;min-height:44px;font:600 .72rem var(--font);letter-spacing:.14em;color:var(--sand);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.35em}
+.ix-go:hover{color:var(--ink)}
+.ix-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:599px){#gate{padding-top:2rem}.ix-out{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem;min-height:4.3rem}.ix-go{margin-block:-.55rem}.ix-out img{grid-row:span 2}.ix-out.noimg{grid-template-columns:1fr}.ix-out p{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.ix-out>*{transition:none}}
+
+/* ---- 21 · responses at the moment of intent (js/respond.js) ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.form-note{position:relative;line-height:1.5;min-height:3em}
+.fn-ghost{visibility:hidden}
+.fn-typed{position:absolute;inset:0}
+.svc-rel{margin:-.5rem 0 0;min-height:44px}
+.cs-ask{color:var(--ink);margin:0}
+.k-back,.returning .k-new{display:none}
+.returning .k-back{display:inline}
