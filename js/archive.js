@@ -143,19 +143,23 @@
       body.appendChild(fx);
     }
     if (p.link && p.link.href) {
-      var lk = el('a', 'btn cs-link', (p.link.label || p.link.href) + ' ↗'); lk.href = p.link.href; lk.target = '_blank'; lk.rel = 'noopener';
+      var lk = (isHe(p.link.label) ? he : el)('a', 'cs-link', (p.link.label || p.link.href) + ' ↗'); lk.href = p.link.href; lk.target = '_blank'; lk.rel = 'noopener';
       body.appendChild(lk);
     }
     var lead = p.lead || p.desc;
     if (lead) body.appendChild(he('p', 'he case-lead', lead));
-    var used = {};
+    var used = {}, num = 0;
     (p.sections || []).forEach(function (s) {
       if (Array.isArray(s)) s = { h: s[0], text: s[1] };
-      var sec = el('section', 'cs ' + (s.h ? 'cs--head' : 'cs--cont') + ' cs--' + (s.layout || 'text'));
+      var hasPics = !!(s.images && s.images.length);
+      var sec = el('section', 'cs ' + (s.h ? 'cs--head' : 'cs--cont') + (hasPics ? '' : ' cs--textonly') + ' cs--' + (s.layout || 'text'));
+      // section titles are numbered in order (01 · THE CHALLENGE); a title that already starts with a number keeps it
+      var title = s.h;
+      if (title) { num++; if (!/^\d/.test(title)) title = (num < 10 ? '0' : '') + num + ' · ' + title; }
       if (s.h || s.text) {
         // title and text side by side; the title stays in view only while its own text scrolls
         var hd = el('div', 'cs-head');
-        if (s.h) hd.appendChild(el('h3', 'cs-h', s.h));
+        if (title) hd.appendChild(el('h3', 'cs-h', title));
         if (s.text) hd.appendChild(he('p', 'he cs-txt', s.text));
         sec.appendChild(hd);
       }
