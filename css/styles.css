@@ -171,6 +171,8 @@ img,svg{max-width:100%}
 /* opening image */
 .case-hero{margin:.25rem 0 0;aspect-ratio:2/1;overflow:hidden;background:var(--umber)}
 .case-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.case-hero.fit{background:#1C1F21;padding:clamp(1rem,4vw,3rem)}
+.case-hero.fit img{object-fit:contain}
 /* quick facts */
 .facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;padding:1.1rem 0;border-block:1px solid var(--umber)}
 .fact{min-width:0}

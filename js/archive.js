@@ -128,6 +128,7 @@
     if (h) {
       var hf = el('figure', 'case-hero'), hi = img(h.src, h.alt); hi.loading = 'eager';
       if (h.pos) hi.style.objectPosition = h.pos;
+      if (h.fit === 'contain') hf.classList.add('fit');
       hf.appendChild(hi); body.appendChild(hf);
     }
     // quick facts
