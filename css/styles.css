@@ -345,3 +345,71 @@ a.cell,button.cell{color:inherit;text-decoration:none}
 .board--work>.tile,.board--case>.cell,.board--end>.cell,.board--top>.fact{grid-column:var(--c,span 4);grid-row:var(--r,span 4)}
 .board--work>.tile.cta{grid-column:10/13;grid-row:4/6}
 
+/* ---- 13 · tablet & mobile ---- */
+@media(max-width:1199px){:root{--row:48px;--edge:16px}}
+
+/* below 1000: 6 columns; a cell is half (3) or full (6). Text always full width. Order follows the data.
+   (The 12-column board starts at 1000px: below that a 4-column text cell would be narrower than 280px, T4.) */
+@media(max-width:999px){
+  .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+  .board>*{grid-column:1/-1!important;grid-row:auto!important}
+  /* home: A full, B and C side by side */
+  .cell--a{order:1}.cell--b{order:2;grid-column:span 3!important}.cell--c{order:3;grid-column:span 3!important}
+  .cell--c{flex-direction:column}
+  .ix-out{align-items:flex-end;width:100%}
+  /* work cards: law-firm full, rafi half, banner + your project half */
+  .board--work{grid-auto-rows:150px;grid-auto-flow:dense}
+  .board--work>.tile{grid-row:span 2!important}
+  .board--work>.tA{grid-column:span 6!important;grid-row:span 3!important}
+  .board--work>.w-rafi{grid-column:span 3!important;grid-row:span 2!important}
+  .board--work>.tB,.board--work>.cta{grid-column:span 3!important;grid-row:span 1!important}
+  .board--work>.w-law-firm{grid-row:span 3!important}
+  /* project page: hero and title full width; facts two by two */
+  .board--top>.fact{grid-column:span 3!important}
+  .cp-hero{aspect-ratio:2/1}
+  /* image cells: the picture's own proportions */
+  .cell--img .ib{position:static;padding:var(--cpad)}
+  .cell--img.is-cover .ib{padding:0}
+  .cell--img .ib>img{width:100%;height:auto;max-height:none}
+  .cp-hero .ib{position:absolute;inset:0;padding:0}.cp-hero .ib>img{height:100%;object-fit:cover}
+  .cp-hero:not(.is-cover) .ib{inset:var(--cpad)}.cp-hero:not(.is-cover) .ib>img{object-fit:contain}
+  /* screens: scroll sideways, stop at each screen */
+  .cell--img.is-screens .ib{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:var(--cpad)}
+  .cell--img.is-screens .ib::-webkit-scrollbar{display:none}
+  .cell--img.is-screens .ib>img{height:min(56vh,440px);width:auto;flex:none;scroll-snap-align:center}
+  .cell--img.is-screens .cell-btn{inset:auto 0 0 auto;width:48px;height:48px}
+  .cell--img.is-screens .cell-btn::after{content:"⤢";display:grid;place-items:center;width:100%;height:100%;color:var(--ink);background:rgba(43,47,48,.85);font-size:18px}
+  .cell-cap{position:static;margin:0 var(--cpad) var(--cpad) auto;display:block;width:fit-content}
+  .board--end>.cell{grid-row:auto!important}
+  .dl{columns:2}
+  .cs-next{min-height:120px}
+  /* studio and exit: one cell per row */
+  .cell--g .big{max-width:100%}
+  .lab-acts{justify-content:flex-end}
+}
+
+/* up to 599: one column, height by content, 16px inside, 8px apart */
+@media(max-width:599px){
+  :root{--gap:8px;--cpad:16px}
+  .board{grid-template-columns:1fr}
+  .board>*{grid-column:1/-1!important}
+  .cell--b,.cell--c{grid-column:1/-1!important}
+  .strip{flex-direction:column;align-items:stretch;gap:4px;padding:6px 0}
+  .strip>.tech{align-self:flex-start}
+  .strip>.strip-he,.strip>.close,.strip>[dir=rtl]{align-self:flex-end;text-align:right}
+  .strip>.strip-r{align-self:flex-start;text-align:left}
+  /* work: law-firm and rafi full, banner and your project side by side */
+  .board--work{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .board--work>.tile{grid-column:1/-1!important;height:300px;grid-row:auto!important}
+  .board--work>.tB,.board--work>.cta{grid-column:span 1!important;height:220px}
+  .board--work>.cta .cta-ttl{font-size:22px}
+  .cell--b .row{justify-content:stretch}.cell--b .btn{flex:1;min-width:0}
+  .board--top>.fact{grid-column:span 1!important}
+  .board--top{grid-template-columns:1fr 1fr}
+  .board--top>.cp-title,.board--top>.cp-hero{grid-column:1/-1!important}
+  .dl{columns:1}
+  .cs-next-img{display:none}
+  .ctrls{grid-template-columns:1fr 1fr}
+  .lb-prev,.lb-next{top:auto;bottom:16px;margin:0}
+  .lb-cap{bottom:76px}
+}
