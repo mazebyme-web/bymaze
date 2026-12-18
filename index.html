@@ -41,14 +41,14 @@
 </head>
 <body>
 
-<a class="skip" href="#archive">Skip to the work</a>
+<a class="skip" href="#archive" lang="he" dir="rtl">דלגו לעבודות</a>
 
 <header class="bar">
   <a class="logo" href="#gate" aria-label="MAZE - back to top"><img src="assets/logo/maze-offwhite.svg" alt="MAZE" width="96" height="20"></a>
-  <nav aria-label="Main">
-    <a href="#archive" data-nav="archive">ARCHIVE</a>
-    <a href="#lab" data-nav="lab">LAB</a>
-    <a href="#contact" data-nav="contact">CONTACT</a>
+  <nav aria-label="Main" lang="he" dir="rtl">
+    <a href="#archive" data-nav="archive">עבודות</a>
+    <a href="#lab" data-nav="lab">מעבדה</a>
+    <a href="#contact" data-nav="contact">צרו קשר</a>
   </nav>
 </header>
 
@@ -59,7 +59,7 @@
   <div class="tech-row" aria-hidden="true"><span>N° 001 · THE GATE</span><span>GRAPHIC DESIGN / BRANDING / WEB</span><span>ISRAEL · 2026</span></div>
   <div class="reveal-wrap" id="reveal">
     <p class="under" aria-hidden="true">BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT</p>
-    <h1 id="h-gate" class="big fit"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span>DOORS.</span></span></h1>
+    <h1 id="h-gate" class="big fit"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span class="hl">DOORS.</span></span></h1>
   </div>
   <p class="he" lang="he" dir="rtl">מיתוג, אתרים ותוכן לעסקים קטנים, כדי שייראו מקצועיים מהרגע הראשון.</p>
   <ol class="index-row" id="ix" aria-label="Services">
@@ -69,10 +69,10 @@
   </ol>
   <div class="ix-out" id="ix-out" aria-live="polite"></div>
   <div class="row">
-    <a class="btn solid" href="#archive">SEE THE WORK</a>
-    <a class="btn" href="#cform">LET’S TALK</a>
+    <a class="btn solid" href="#archive" lang="he" dir="rtl">לעבודות</a>
+    <a class="btn" href="#cform" lang="he" dir="rtl">בואו נדבר</a>
   </div>
-  <p class="hint">Move your pointer or touch the headline to see what MAZE does.</p>
+  <p class="hint he-line" lang="he" dir="rtl">העבירו את העכבר על הכותרת, או געו בה, וגלו מה הסטודיו עושה.</p>
 </section>
 
 <!-- 03 · THE ARCHIVE -->
@@ -83,22 +83,22 @@
       <h2 id="h-archive" class="mid">THE PROJECT <span class="hl">ARCHIVE</span></h2>
       <p class="he" lang="he" dir="rtl">פרויקטים נבחרים: מיתוג, דיגיטל ודפוס.</p>
     </div>
-    <p class="tech" id="arch-count" role="status" hidden></p>
+    <p class="arch-count" id="arch-count" role="status" lang="he" dir="rtl" hidden></p>
   </div>
-  <div class="filters" hidden role="group" aria-label="Filter projects by category">
-    <button type="button" data-f="all" aria-pressed="true">ALL</button>
-    <button type="button" data-f="branding" aria-pressed="false">BRANDING <span lang="he">מיתוג</span></button>
-    <button type="button" data-f="digital" aria-pressed="false">DIGITAL <span lang="he">דיגיטל</span></button>
-    <button type="button" data-f="print" aria-pressed="false">PRINT <span lang="he">דפוס</span></button>
+  <div class="filters" hidden role="group" aria-label="סינון פרויקטים לפי תחום" lang="he" dir="rtl">
+    <button type="button" data-f="all" aria-pressed="true">הכול</button>
+    <button type="button" data-f="branding" aria-pressed="false">מיתוג</button>
+    <button type="button" data-f="digital" aria-pressed="false">דיגיטל</button>
+    <button type="button" data-f="print" aria-pressed="false">דפוס</button>
   </div>
   <ul id="grid" class="grid"></ul>
-  <p id="arch-empty" class="note" hidden>Nothing here yet. <button type="button" class="lnk" data-f="all">Show all projects</button></p>
+  <p id="arch-empty" class="note" lang="he" dir="rtl" hidden>עוד אין כאן פרויקטים. <button type="button" class="lnk" data-f="all">להצגת כל הפרויקטים</button></p>
 </section>
 
 <!-- CASE FILE (opens over the archive, address: #project-<id>) -->
 <div id="case" class="case" role="dialog" aria-modal="true" aria-labelledby="h-case" hidden>
   <div class="case-in">
-    <a class="close" href="#archive">BACK TO ARCHIVE</a>
+    <a class="close" href="#archive" lang="he" dir="rtl">→ חזרה לעבודות</a>
     <h2 id="h-case" class="mid">THE CASE FILE</h2>
     <div id="case-body"></div>
   </div>
@@ -118,12 +118,12 @@
       <p class="he" lang="he" dir="rtl">כתבו מילה ושחקו במשקל, בגודל ובריווח שלה.</p>
       <div class="type-stage" id="type-stage" aria-hidden="true"></div>
       <div class="ctrls">
-        <label>WORD<input id="type-word" maxlength="12" value="MAZE" autocomplete="off" spellcheck="false"></label>
-        <label>WEIGHT<input type="range" id="type-w" min="0" max="3" step="1" value="3"></label>
-        <label>SIZE<input type="range" id="type-s" min="40" max="160" value="120"></label>
-        <label>SPACING<input type="range" id="type-t" min="-10" max="40" value="-4"></label>
+        <label lang="he" dir="rtl">מילה<input id="type-word" maxlength="12" value="MAZE" autocomplete="off" spellcheck="false"></label>
+        <label lang="he" dir="rtl">משקל<input type="range" id="type-w" min="0" max="3" step="1" value="3"></label>
+        <label lang="he" dir="rtl">גודל<input type="range" id="type-s" min="40" max="160" value="120"></label>
+        <label lang="he" dir="rtl">ריווח<input type="range" id="type-t" min="-10" max="40" value="-4"></label>
       </div>
-      <div class="row"><button type="button" class="btn solid" id="type-shuffle">SHUFFLE</button><button type="button" class="btn" id="type-reset">RESET</button></div>
+      <div class="row"><button type="button" class="btn solid" id="type-shuffle" lang="he" dir="rtl">ערבוב</button><button type="button" class="btn" id="type-reset" lang="he" dir="rtl">איפוס</button></div>
     </article>
   </div>
 </section>
@@ -175,7 +175,7 @@
       </ol>
     </div>
     <form id="cform" class="cform" lang="he" dir="rtl" novalidate>
-      <h3 class="he-h c-form-h">SEND A MESSAGE</h3>
+      <h3 class="he-h c-form-h">שלחו הודעה</h3>
       <label>שם<input name="name" autocomplete="name" required></label>
       <label>טלפון או מייל<input name="contact" inputmode="email" autocomplete="off" required></label>
       <label>ספרו בקצרה על הפרויקט<textarea name="msg" rows="5" required></textarea></label>

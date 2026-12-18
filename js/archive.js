@@ -43,7 +43,7 @@
     var li = el('li', 'tile t' + p.type + ' s' + size + (p.soon ? ' soon' : '')); li.dataset.cats = p.cats.join(' ');
     var box;
     if (p.soon) { box = el('div', 'soon-box'); }
-    else { box = el('button'); box.type = 'button'; box.dataset.id = p.id; box.setAttribute('aria-label', 'Open project ' + p.n + ': ' + p.title); }
+    else { box = el('button'); box.type = 'button'; box.dataset.id = p.id; box.setAttribute('aria-label', 'פתיחת פרויקט ' + p.n); }
     box.appendChild(visual(p));
     box.appendChild(meta(p));
     li.appendChild(box);
@@ -70,7 +70,8 @@
     });
     $$('.filters [data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
     empty.hidden = $$('.tile:not([hidden])', grid).length > 0;
-    count.textContent = n + (n === 1 ? ' PROJECT' : ' PROJECTS') + ' · ' + (f === 'all' ? 'ALL' : f.toUpperCase());
+    var HE = { branding: 'מיתוג', digital: 'דיגיטל', print: 'דפוס' };
+    count.textContent = (n === 1 ? 'פרויקט אחד' : n + ' פרויקטים') + (f === 'all' ? '' : ' · ' + HE[f]);
   }
   $$('[data-f]').forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.f); }); });
   filter('all');
@@ -179,7 +180,7 @@
     var bar = el('div', 'cs-cta');
     var ask = { branding: 'רוצים מיתוג כזה לעסק שלכם?', digital: 'רוצים משהו כזה לעסק שלכם?', print: 'רוצים משהו כזה לעסק שלכם?' }[(p.cats || [])[0]];
     if (ask) bar.appendChild(he('p', 'cs-ask', ask));
-    var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#cform'; bar.appendChild(cta);
+    var cta = he('a', 'btn solid', 'בואו נדבר'); cta.href = '#cform'; bar.appendChild(cta);
     cta.addEventListener('click', function () { if (p.services && p.services.length && window.MAZE_SERVICE) window.MAZE_SERVICE(p.services[0]); });
     end.appendChild(bar); body.appendChild(end);
     // next project (order of MAZE_PROJECTS, without hidden / soon; after the last comes the first)
@@ -187,8 +188,8 @@
     if (nx) {
       var a = el('a', 'cs-next'); a.href = '#project-' + encodeURIComponent(nx.id);
       var t = el('span', 'cs-next-t');
-      t.appendChild(el('span', 'tech', 'NEXT PROJECT'));
-      t.appendChild(el('strong', 'cs-h', nx.n + ' · ' + nx.title + ' →'));
+      t.appendChild(he('span', 'cs-next-l', 'הפרויקט הבא ←'));
+      t.appendChild(el('strong', 'cs-h', nx.n + ' · ' + nx.title));
       a.appendChild(t);
       var c = nx.cover || (nx.tile || [])[0] || (nx.images || [])[0];
       if (c) { var ci = img(c.src, ''); ci.className = 'cs-next-img'; a.appendChild(ci); }

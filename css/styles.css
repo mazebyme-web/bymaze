@@ -50,10 +50,12 @@ img,svg{max-width:100%}
 .big{font:var(--t-display);letter-spacing:-.03em;margin:0}
 .big span{display:inline-block}
 .big .ln{display:block;width:max-content;max-width:none;white-space:nowrap}
-.big span:not(.ln):not(.hl):not(.w):not(.wi):nth-child(even){color:var(--sand)}
 .big .hl,.mid .hl{color:var(--accent-text)}
 .mid{font:var(--t-display-m);letter-spacing:-.02em;margin:0}
-.hint{color:var(--sand);margin:0;font:var(--t-small-he)}
+.hint{color:var(--sand);margin:0 0 0 auto;font:var(--t-small-he);text-align:right;max-width:34rem}
+#gate .row .btn{min-width:9rem}
+.arch-count{margin:0;font:var(--t-ui-he);color:var(--sand)}
+.cs-next-l{font:var(--t-ui-he);color:var(--sand);text-align:right}
 .note{margin:0;color:var(--sand);font:var(--t-small-he);border-inline-start:3px solid var(--accent);padding-inline-start:.75rem}
 
 /* Hebrew text block: sits on the English grid (left), reads right-to-left inside.
@@ -267,7 +269,7 @@ img,svg{max-width:100%}
 }
 /* next project */
 .cs-next{margin-top:clamp(3rem,7vw,5rem);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--umber);color:var(--ink);text-decoration:none}
-.cs-next-t{display:flex;flex-direction:column;gap:.5rem}
+.cs-next-t{display:flex;flex-direction:column;gap:.5rem;flex:1}
 .cs-next .cs-h{font:900 clamp(1.25rem,2.4vw,1.75rem)/1.15 var(--font);letter-spacing:-.01em;text-transform:none;color:var(--ink);text-align:left;position:static}
 .cs-next:hover .cs-h{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:2px}
 .cs-next-img{width:12rem;aspect-ratio:16/9;object-fit:cover;flex:none;order:-1;background:var(--umber)}
