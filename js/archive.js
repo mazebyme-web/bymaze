@@ -39,7 +39,8 @@
   }
 
   function tile(p) {
-    var li = el('li', 'tile t' + p.type + (p.soon ? ' soon' : '')); li.dataset.cats = p.cats.join(' ');
+    var size = p.size || ({ A: 'M', C: 'M' })[p.type] || 'S';
+    var li = el('li', 'tile t' + p.type + ' s' + size + (p.soon ? ' soon' : '')); li.dataset.cats = p.cats.join(' ');
     var box;
     if (p.soon) { box = el('div', 'soon-box'); }
     else { box = el('button'); box.type = 'button'; box.dataset.id = p.id; box.setAttribute('aria-label', 'Open project ' + p.n + ': ' + p.title); }

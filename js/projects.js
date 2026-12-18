@@ -7,6 +7,9 @@
    type:   layout of the archive card
              A  featured case (large)   B  single deliverable (tall)
              C  digital set (wide)      D  typographic / experimental
+   size:   card size on tablet and desktop (free grid, 12 columns). Phones keep the type layout.
+             L  7 columns x 4 rows     M  5 columns x 2 rows     S  3 columns x 2 rows
+             Mix sizes so the archive stays uneven. Without size: A,C -> M, B,D -> S.
    n:      number shown on the card and in the case file
    hidden: true  -> not shown anywhere (the entry is kept for later)
    cover:  { src, alt, pos } -> image of the archive card (1600x800). pos is optional, e.g. '50% 30%'.
@@ -30,7 +33,7 @@
    notes:  internal reminders for you. Never shown on the site. */
 window.MAZE_PROJECTS = [
   {
-    id: 'law-firm', n: '01', type: 'A', cats: ['branding', 'digital'], services: [1, 2, 3, 4],
+    id: 'law-firm', n: '01', type: 'A', size: 'L', cats: ['branding', 'digital'], services: [1, 2, 3, 4],
     title: 'Law firm · Full identity',
     label: 'Branding · Photography · Social · Website',
     desc: 'מיתוג מלא לעורכת דין: לוגו, שפה גרפית, יום צילום, סושיאל, כרטיס ביקור דיגיטלי ודף נחיתה.',
@@ -67,7 +70,7 @@ window.MAZE_PROJECTS = [
     notes: ['Client name only after written approval. Then title: "Israela Hailu · Full identity"', 'Add: logo grid, color/type board, content posts, email signature, client folder']
   },
   {
-    id: 'rafi', n: '02', type: 'A', cats: ['branding', 'digital'], services: [1, 3],
+    id: 'rafi', n: '02', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
     title: 'Rafi · Red flag? Ask Rafi',
     label: 'Own product · Naming · Character · Web app',
     desc: 'מוצר עצמאי של הסטודיו: שם, דמות, שפה עיצובית ואפליקציה חיה לקהילה שמצביעה על מצבים מדייטים ומזוגיות.',
@@ -118,7 +121,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '03', type: 'B', cats: ['digital'], services: [],
+    id: 'law-banner', n: '03', type: 'B', size: 'S', cats: ['digital'], services: [],
     title: 'G’an Law · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
