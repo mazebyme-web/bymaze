@@ -1,50 +1,38 @@
 /* MAZE archive data.
    To add a project: copy one object, change the fields, put images in assets/projects/<id>/.
 
-   cats:   any of 'branding', 'digital', 'print' (the archive filters)
+   cats:     any of 'branding', 'digital', 'print'
    services: [numbers] -> the services (01-06 in the contact list) this project shows.
              Choosing one of them in the contact list offers a link to this project.
-   type:   layout of the archive card
-             A  featured case (large)   B  single deliverable (tall)
-             C  digital set (wide)      D  typographic / experimental
-   size:   card size on tablet and desktop (free grid, 12 columns). Phones keep the type layout.
-             L  7 columns x 4 rows     M  5 columns x 2 rows     S  3 columns x 2 rows
-             Mix sizes so the archive stays uneven. Without size: A,C -> M, B,D -> S.
-   n:      number shown on the card and in the case file
-   hidden: true  -> not shown anywhere (the entry is kept for later)
-   cover:  { src, alt, pos } -> image of the archive card (1600x800). pos is optional, e.g. '50% 30%'.
-           fit: 'contain' -> show the whole image on a dark background instead of cropping it (small banners, screens).
-   tile:   [{ src, alt }]    -> images used ONLY on the archive card (type C shows up to 4 side by side).
-                                They never appear inside the case file.
-                                Card image order: cover, then tile, then images[0].
-   lead:   opening line of the case file (falls back to desc)
-   hero:   { src, alt, pos, fit } -> optional opening image of the case file (2:1, full column).
-           Without hero the cover is used. fit: 'contain' -> whole image on a dark surface, not cropped.
-   facts:  [{ k: 'ROLE', v: '...' }, ...] -> up to 4 quick facts under the opening image.
-           A Hebrew value is shown right-to-left on its own line. No facts -> no facts bar.
-   link:   { href, label } -> optional link to a live product, shown as a secondary button
-           under the facts. Opens in a new tab. No link -> nothing shown.
-   sections: each section is
-             { h: 'TITLE', text: 'Hebrew text', layout: 'full' | 'row' | 'panel' | 'screens', bg: '#hex', images: [{ src, alt, bg, narrow, width }] }
-             full    = each image at column width (portrait images stop at 85% of the screen height)
-             row     = 2-3 images with the same shape side by side, same height. One image -> screens
-             panel   = images centred on one colour surface (section bg, or the first image's bg)
-                       width: 's' -> small image (22rem)   width: 'l' -> full width of the surface
-             screens = phone screenshots on a surface (bg, default #F4F4EF), rounded, with a shadow.
-                       One screenshot per file. Crop long screenshots to 780x1688 from the top when preparing the file.
-             narrow: true = max ~24rem wide, centred (full)
-             A section without h continues the section before it (no line, small gap).
-             caption: 'Hebrew line' -> small line under the images of the section, right-aligned.
-             Temporary text logo instead of a file (in a panel):
-               { wordmark: 'RAFI', bg: '#F4F4EF', color: '#0E0E0E', alt: '...' }
-               When the logo file arrives, replace it with { src, alt, bg }. No code change needed.
-             text and h are optional. The old format ['Title', 'text'] still works.
-   images: extra images shown at the end of the case file (if not already used in a section)
-   client: fill in only after the client approved showing the name.
-   notes:  internal reminders for you. Never shown on the site. */
+   type:     look of the work card: A featured, B single deliverable, C digital set, D typographic
+   home:     { c: '1/6', r: '1/6' } -> place of the card on the home board (12 columns, rows of 56px).
+             c and r are CSS grid lines: '1/6' = columns 1-5. Used from 1000px; smaller screens follow the order.
+   n:        number shown on the card and on the project page
+   hidden:   true -> not shown anywhere (the entry is kept for later)
+   cover:    { src, alt, pos, fit } -> image of the work card. fit: 'contain' = the whole image on a dark surface.
+   tile:     [{ src, alt }] -> images used only on the card (type C shows up to 4)
+   lead:     opening line of the project page (falls back to desc)
+   hero:     { src, alt, fit } -> opening image of the project page. Without hero the cover is used.
+   facts:    [{ k: 'ROLE', v: '...' }, ...] -> up to 4 quick facts under the title. Hebrew values read right-to-left.
+   link:     { href, label } -> link to a live product, under the lead. Opens in a new tab.
+   sections: [{ h: 'TITLE', text: 'Hebrew text', caption, images: [{ src, alt, bg }] }]
+             Sections with h are numbered automatically (01 · THE CHALLENGE), so h has no number.
+             A section without h joins the one before it: its images continue that section's count,
+             its caption stays with its images.
+   board:    where every cell of the project page goes (12 columns, rows of 56px, grid lines as in home):
+               { t: 'text', s: 1, c: '1/5', r: '1/5' }                         text of section 1
+               { t: 'img', s: 2, i: 0, c: '9/13', r: '1/5', bg: '#F4F4EF' }     image 0 of section 2
+               { t: 'img', s: 7, i: [0,1,2], ..., screens: true }              phone screens side by side
+               { t: 'img', ..., fit: 'cover' }                                fill the cell (no margin)
+               { t: 'img', ..., screens: true, plain: true }                  side by side, no corners, no shadow
+               { t: 'deliverables', c, r }                                    the deliverables list as a cell
+             Phones ignore c and r and follow the order: put each text before its images.
+             Without board: one text cell per section.
+   deliverables, client (only after the client approved showing the name)
+   notes:    internal reminders. Never shown on the site. */
 window.MAZE_PROJECTS = [
   {
-    id: 'law-firm', n: '01', type: 'A', size: 'L', cats: ['branding', 'digital'], services: [1, 2, 3, 4],
+    id: 'law-firm', n: '01', type: 'A', home: { c: '1/6', r: '1/6' }, cats: ['branding', 'digital'], services: [1, 2, 3, 4],
     title: 'Law firm · Full identity',
     label: 'Branding · Photography · Social · Website',
     desc: 'מיתוג מלא לעורכת דין: לוגו, שפה גרפית, יום צילום, סושיאל, כרטיס ביקור דיגיטלי ודף נחיתה.',
@@ -61,17 +49,17 @@ window.MAZE_PROJECTS = [
       { h: 'THE IDEA', text: 'ידע במקום הבטחות. התוכן מסביר ומנגיש מידע משפטי, והעיצוב מפנה לו את הבמה.' },
       { h: 'THE MARK', layout: 'panel', images: [
         { src: 'assets/projects/law-firm/02-logo.webp', alt: 'הלוגו: סמל ושם עורכת הדין בעברית', bg: '#1F3248' } ] },
-      { h: '01 · LESS NOISE, MORE MESSAGE', text: 'רקעים נקיים וצמצום ויזואלי, כדי שהכותרת והמידע יהיו הדבר הראשון שרואים. אלמנטים מתוך הלוגו חוזרים כפאטרן עדין ברקע ושומרים על זיהוי.', layout: 'row', images: [
+      { h: 'LESS NOISE, MORE MESSAGE', text: 'רקעים נקיים וצמצום ויזואלי, כדי שהכותרת והמידע יהיו הדבר הראשון שרואים. אלמנטים מתוך הלוגו חוזרים כפאטרן עדין ברקע ושומרים על זיהוי.', layout: 'row', images: [
         { src: 'assets/projects/law-firm/03-post-beige.webp', alt: 'תבנית פוסט בבז׳ עם פאטרן מתוך הלוגו' },
         { src: 'assets/projects/law-firm/04-post-brown.webp', alt: 'תבנית פוסט בחום עם פאטרן מתוך הלוגו' },
         { src: 'assets/projects/law-firm/05-post-navy.webp', alt: 'תבנית פוסט בכחול כהה עם פאטרן מתוך הלוגו' } ] },
-      { h: '02 · EYE CONTACT', text: 'יום צילום שתוכנן מראש, עם תלבושות בצבעי המותג. ברוב התמונות היא מביטה ישר למצלמה, כדי שהלקוח ירגיש שמדברים אליו. התמונות מחולקות לשני סטים: צילומי סטודיו על רקע אחיד, וצילומי אווירה בשחור־לבן במשרד.', layout: 'full', images: [
+      { h: 'EYE CONTACT', text: 'יום צילום שתוכנן מראש, עם תלבושות בצבעי המותג. ברוב התמונות היא מביטה ישר למצלמה, כדי שהלקוח ירגיש שמדברים אליו. התמונות מחולקות לשני סטים: צילומי סטודיו על רקע אחיד, וצילומי אווירה בשחור־לבן במשרד.', layout: 'full', images: [
         { src: 'assets/projects/law-firm/01-studio.webp', alt: 'צילום סטודיו של עורכת הדין על רקע לבן' } ] },
       { h: '', layout: 'row', images: [
         { src: 'assets/projects/law-firm/06-bw-armchair.webp', alt: 'צילום שחור־לבן: עורכת הדין יושבת בכורסה ומחייכת למצלמה' },
         { src: 'assets/projects/law-firm/07-bw-sofa.webp', alt: 'צילום שחור־לבן: עורכת הדין יושבת על ספה במשרד ומביטה למצלמה' },
         { src: 'assets/projects/law-firm/08-bw-smile.webp', alt: 'צילום שחור־לבן: עורכת הדין יושבת על ספה ומחייכת, מבט מטה' } ] },
-      { h: '03 · ONE SYSTEM, MANY POSTS', text: 'תבניות מודולריות לפוסטים ולסטוריז, שמאפשרות סוגי תוכן שונים ועדיין נראות כמו אותו מותג, גם כשהתוכן משתנה.', layout: 'row', images: [
+      { h: 'ONE SYSTEM, MANY POSTS', text: 'תבניות מודולריות לפוסטים ולסטוריז, שמאפשרות סוגי תוכן שונים ועדיין נראות כמו אותו מותג, גם כשהתוכן משתנה.', layout: 'row', images: [
         { src: 'assets/projects/law-firm/09-story-beige.webp', alt: 'תבנית סטורי בבז׳ עם סמל המותג' },
         { src: 'assets/projects/law-firm/10-story-brown.webp', alt: 'תבנית סטורי בחום עם סמל המותג' },
         { src: 'assets/projects/law-firm/11-story-navy.webp', alt: 'תבנית סטורי בכחול כהה עם סמל המותג' } ] },
@@ -83,13 +71,30 @@ window.MAZE_PROJECTS = [
       { h: '', layout: 'panel', bg: '#1F3248', images: [
         { src: 'assets/projects/law-firm/15-digital-card.webp', alt: 'כרטיס הביקור הדיגיטלי בטלפון', width: 's' } ] }
     ],
+    board: [
+      { t: 'text', s: 1, c: '1/5', r: '1/5' },
+      { t: 'text', s: 2, c: '5/9', r: '1/5' },
+      { t: 'img', s: 3, i: 0, c: '9/13', r: '1/5', bg: '#1F3248' },
+      { t: 'text', s: 4, c: '1/5', r: '5/9' },
+      { t: 'img', s: 4, i: [0, 1, 2], c: '5/13', r: '5/13', bg: '#F4F4EF', screens: true, plain: true },
+      { t: 'text', s: 5, c: '1/5', r: '9/13' },
+      { t: 'img', s: 5, i: 0, c: '1/7', r: '13/19', fit: 'cover' },
+      { t: 'img', s: 5, i: [1, 2, 3], c: '7/13', r: '13/19', bg: '#F4F4EF', screens: true, plain: true },
+      { t: 'text', s: 6, c: '1/5', r: '19/23' },
+      { t: 'img', s: 6, i: [0, 1, 2], c: '5/13', r: '19/27', bg: '#F4F4EF', screens: true, plain: true },
+      { t: 'text', s: 7, c: '1/5', r: '23/27' },
+      { t: 'img', s: 7, i: 0, c: '1/9', r: '27/35', fit: 'cover' },
+      { t: 'img', s: 7, i: 3, c: '9/13', r: '27/35', bg: '#1F3248' },
+      { t: 'img', s: 7, i: 1, c: '1/7', r: '35/41', bg: '#F4F4EF' },
+      { t: 'img', s: 7, i: 2, c: '7/13', r: '35/41', bg: '#F4F4EF' }
+    ],
     images: [],
     deliverables: ['Logo', 'Color & graphic language', 'Photo day & editing', 'Social templates', 'WhatsApp Business & Facebook covers', 'Email signature', 'Digital business card', 'Landing page'],
     client: null,
     notes: ['Client name only after written approval. Then title: "Israela Hailu · Full identity"', 'Add: logo grid, color/type board, content posts, email signature, client folder']
   },
   {
-    id: 'rafi', n: '02', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
+    id: 'rafi', n: '02', type: 'A', home: { c: '6/10', r: '1/6' }, cats: ['branding', 'digital'], services: [1, 3],
     title: 'Rafi · Brand & app',
     label: 'Own product · Naming · Character · Web app',
     desc: 'מוצר עצמאי של הסטודיו: שם, דמות, שפה עיצובית ואפליקציה חיה לקהילה שמצביעה על מצבים מדייטים ומזוגיות.',
@@ -127,6 +132,26 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/rafi/11-signup.webp', alt: 'מסך הרשמה בלי מייל' } ] },
       { h: 'HOW IT WAS BUILT', text: 'האסטרטגיה, השם, הדמות הראשית, השפה העיצובית, הטון וכל ההחלטות: הסטודיו. הקוד והרחבת מערכת הדמויות נעשו בעבודה משותפת עם בינה מלאכותית, תחת ההכוונה של הסטודיו. ראפי עלה לאוויר בדצמבר 2026.' }
     ],
+    board: [
+      { t: 'text', s: 1, c: '1/5', r: '1/5' },
+      { t: 'text', s: 2, c: '5/9', r: '1/5' },
+      { t: 'img', s: 2, i: 0, c: '9/13', r: '1/5', bg: '#F4F4EF' },
+      { t: 'text', s: 3, c: '1/5', r: '5/9' },
+      { t: 'img', s: 3, i: 0, c: '5/9', r: '5/9', bg: '#F4F4EF' },
+      { t: 'img', s: 4, i: 1, c: '9/13', r: '5/9', bg: '#F4F4EF' },
+      { t: 'text', s: 4, c: '1/5', r: '9/13' },
+      { t: 'img', s: 4, i: 0, c: '5/9', r: '9/17', bg: '#F4F4EF' },
+      { t: 'img', s: 5, i: 0, c: '9/13', r: '9/17', bg: '#F4F4EF' },
+      { t: 'text', s: 5, c: '1/5', r: '13/17' },
+      { t: 'text', s: 6, c: '9/13', r: '17/21' },
+      { t: 'img', s: 6, i: 0, c: '1/9', r: '17/25', bg: '#F4F4EF' },
+      { t: 'text', s: 7, c: '9/13', r: '21/25' },
+      { t: 'img', s: 7, i: [0, 1, 2], c: '1/9', r: '25/33', bg: '#11221C', screens: true },
+      { t: 'img', s: 7, i: [3, 4], c: '9/13', r: '25/33', bg: '#F4F4EF', screens: true },
+      { t: 'text', s: 8, c: '1/5', r: '33/41' },
+      { t: 'img', s: 8, i: 0, c: '5/9', r: '33/41', bg: '#F4F4EF', screens: true },
+      { t: 'text', s: 9, c: '9/13', r: '33/41' }
+    ],
     images: [],
     deliverables: ['Naming', 'Brand concept & tone of voice', 'Logo & app icon', 'Character design & sticker set', 'Color & sticker design system', 'UX/UI', 'Live web app (PWA)', 'Moderation & admin tools', 'Built with Claude · Next.js · Supabase'],
     client: null,
@@ -148,7 +173,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '03', type: 'B', size: 'S', cats: ['digital'], services: [],
+    id: 'law-banner', n: '03', type: 'B', home: { c: '10/13', r: '1/4' }, cats: ['digital'], services: [],
     title: 'G’an Law · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
@@ -171,6 +196,13 @@ window.MAZE_PROJECTS = [
       { src: 'assets/projects/law-banner/tile-desktop-2.webp', alt: 'פריים שני, דסקטופ' },
       { src: 'assets/projects/law-banner/tile-mobile-1.webp', alt: 'פריים ראשון, מובייל' },
       { src: 'assets/projects/law-banner/tile-mobile-2.webp', alt: 'פריים שני, מובייל' }
+    ],
+    board: [
+      { t: 'text', s: 1, c: '1/5', r: '1/5' },
+      { t: 'text', s: 2, c: '5/9', r: '1/5' },
+      { t: 'deliverables', c: '9/13', r: '1/5' },
+      { t: 'img', s: 2, i: 0, c: '1/9', r: '5/11', bg: '#1C1F21' },
+      { t: 'img', s: 2, i: 1, c: '9/13', r: '5/11', bg: '#1C1F21' }
     ],
     images: [],
     deliverables: ['Desktop banner 1000×300', 'Mobile banner 320×200', '2 frames each', 'Photo adjustments'],
