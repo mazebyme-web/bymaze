@@ -77,10 +77,18 @@
 
   // ---- case file
   // A section is either the old pair ['Title', 'text'] or
-  // { h, text, layout: 'full' | 'row' | 'panel', images: [{ src, alt, bg, narrow }] }
+  // { h, text, layout: 'full' | 'row' | 'panel' | 'screens', bg, images: [{ src, alt, bg, narrow, width }] }
+  var isHe = function (t) { return /[\u0590-\u05FF]/.test(t || ''); };
   function sectionImages(s) {
     var list = s.images || [], layout = s.layout || 'full';
     if (!list.length) return null;
+    if (layout === 'row' && list.length === 1) layout = 'screens';
+    if (layout === 'screens') {
+      // phone screenshots on a surface
+      var sc = el('div', 'cs-screens'); sc.style.background = s.bg || '#F4F4EF';
+      list.forEach(function (im) { var f = el('figure', 'cs-scr'); f.appendChild(img(im.src, im.alt)); sc.appendChild(f); });
+      return sc;
+    }
     if (layout === 'row') {
       var row = el('div', 'cs-row');
       list.forEach(function (im) {
@@ -91,55 +99,94 @@
       });
       return row;
     }
-    var wrap = el('div', 'cs-stack');
-    list.forEach(function (im) {
-      if (layout === 'panel') {
-        var pn = el('div', 'cs-panel'); pn.style.background = im.bg || 'var(--navy)';
+    if (layout === 'panel') {
+      // one surface; every image on it is centred. width: 's' small, 'l' full width of the surface
+      var pn = el('div', 'cs-panel'); pn.style.background = s.bg || list[0].bg || 'var(--navy)';
+      list.forEach(function (im) {
         if (im.wordmark) {
           // temporary text logo until the logo file arrives
           var wm = el('span', 'cs-wordmark', im.wordmark); wm.setAttribute('role', 'img'); wm.setAttribute('aria-label', im.alt || im.wordmark);
           if (im.color) wm.style.color = im.color;
           pn.appendChild(wm);
-        } else pn.appendChild(img(im.src, im.alt));
-        wrap.appendChild(pn);
-      } else {
-        var f = el('figure', 'cs-fig' + (im.narrow ? ' narrow' : ''));
-        f.appendChild(img(im.src, im.alt)); wrap.appendChild(f);
-      }
+        } else pn.appendChild(img(im.src, im.alt, im.width ? 'w-' + im.width : null));
+      });
+      return pn;
+    }
+    var wrap = el('div', 'cs-stack');
+    list.forEach(function (im) {
+      var f = el('figure', 'cs-fig' + (im.narrow ? ' narrow' : ''));
+      f.appendChild(img(im.src, im.alt)); wrap.appendChild(f);
     });
     return wrap;
   }
   function render(p) {
     body.textContent = '';
-    $('#h-case').textContent = p.n + ' · ' + p.title;
-    body.appendChild(el('p', 'tech', p.label.toUpperCase()));
+    $('#h-case').textContent = p.title;
+    body.appendChild(el('p', 'tech case-label', p.n + ' / ' + p.label.toUpperCase()));
+    // opening image
+    var h = p.hero || p.cover;
+    if (h) {
+      var hf = el('figure', 'case-hero'), hi = img(h.src, h.alt); hi.loading = 'eager';
+      if (h.pos) hi.style.objectPosition = h.pos;
+      hf.appendChild(hi); body.appendChild(hf);
+    }
+    // quick facts
+    if (p.facts && p.facts.length) {
+      var fx = el('dl', 'facts');
+      p.facts.slice(0, 4).forEach(function (f) {
+        var d = el('div', 'fact');
+        d.appendChild(el('dt', 'tech', f.k));
+        d.appendChild(isHe(f.v) ? he('dd', null, f.v) : el('dd', null, f.v));
+        fx.appendChild(d);
+      });
+      body.appendChild(fx);
+    }
+    if (p.link && p.link.href) {
+      var lk = el('a', 'btn cs-link', (p.link.label || p.link.href) + ' ↗'); lk.href = p.link.href; lk.target = '_blank'; lk.rel = 'noopener';
+      body.appendChild(lk);
+    }
     var lead = p.lead || p.desc;
     if (lead) body.appendChild(he('p', 'he case-lead', lead));
     var used = {};
     (p.sections || []).forEach(function (s) {
       if (Array.isArray(s)) s = { h: s[0], text: s[1] };
-      var sec = el('section', 'cs cs--' + (s.layout || 'text'));
+      var sec = el('section', 'cs ' + (s.h ? 'cs--head' : 'cs--cont') + ' cs--' + (s.layout || 'text'));
       if (s.h) sec.appendChild(el('h3', 'cs-h', s.h));
-      if (s.text) sec.appendChild(he('p', 'he', s.text));
-      (s.images || []).forEach(function (im) { used[im.src] = true; });
-      var pics = sectionImages(s); if (pics) sec.appendChild(pics);
+      if (s.text) sec.appendChild(he('p', 'he cs-txt', s.text));
+      (s.images || []).forEach(function (im) { if (im.src) used[im.src] = true; });
+      var pics = sectionImages(s); if (pics) { pics.classList.add('cs-media'); sec.appendChild(pics); }
       body.appendChild(sec);
     });
     var rest = (p.images || []).filter(function (im) { return !used[im.src]; });
     if (rest.length) { var r = sectionImages({ images: rest, layout: 'full' }); body.appendChild(r); }
-    if (p.link && p.link.href) {
-      var lk = el('a', 'cs-link', (p.link.label || p.link.href) + ' ↗'); lk.href = p.link.href; lk.target = '_blank'; lk.rel = 'noopener';
-      var lp = el('p', 'cs-link-p'); lp.appendChild(lk); body.appendChild(lp);
-    }
+    // closing block: deliverables + the question and the button
+    var end = el('section', 'cs-end');
     if (p.deliverables && p.deliverables.length) {
-      body.appendChild(el('p', 'tech', 'DELIVERABLES'));
-      var d = el('ul', 'dl'); p.deliverables.forEach(function (x) { d.appendChild(el('li', null, x)); }); body.appendChild(d);
+      end.appendChild(el('h3', 'tech cs-end-h', 'DELIVERABLES'));
+      var d = el('ul', 'dl'); p.deliverables.forEach(function (x) { d.appendChild(el('li', null, x)); }); end.appendChild(d);
     }
+    var bar = el('div', 'cs-cta');
     var ask = { branding: 'רוצים מיתוג כזה לעסק שלכם?', digital: 'רוצים משהו כזה לעסק שלכם?', print: 'רוצים משהו כזה לעסק שלכם?' }[(p.cats || [])[0]];
-    if (ask) body.appendChild(he('p', 'he cs-ask', ask));
-    var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#cform'; body.appendChild(cta);
+    if (ask) bar.appendChild(he('p', 'cs-ask', ask));
+    var cta = el('a', 'btn solid', 'YOUR TURN - LET’S TALK'); cta.href = '#cform'; bar.appendChild(cta);
     cta.addEventListener('click', function () { if (p.services && p.services.length && window.MAZE_SERVICE) window.MAZE_SERVICE(p.services[0]); });
+    end.appendChild(bar); body.appendChild(end);
+    // next project (order of MAZE_PROJECTS, without hidden / soon; after the last comes the first)
+    var N = P.filter(function (x) { return !x.soon; }), i = N.indexOf(p), nx = N.length > 1 ? N[(i + 1) % N.length] : null;
+    if (nx) {
+      var a = el('a', 'cs-next'); a.href = '#project-' + encodeURIComponent(nx.id);
+      var t = el('span', 'cs-next-t');
+      t.appendChild(el('span', 'tech', 'NEXT PROJECT'));
+      t.appendChild(el('strong', 'cs-h', nx.n + ' · ' + nx.title + ' →'));
+      a.appendChild(t);
+      var c = nx.cover || (nx.tile || [])[0] || (nx.images || [])[0];
+      if (c) { var ci = img(c.src, ''); ci.className = 'cs-next-img'; a.appendChild(ci); }
+      body.appendChild(a);
+    }
   }
+  var kbd = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') { kbd = true; $('.close', overlay).classList.remove('no-ring'); } }, true);
+  document.addEventListener('pointerdown', function () { kbd = false; }, true);
   var M = function () { return window.MAZE_MOTION || { caseOpen: function (o) { o.hidden = false; }, caseClose: function (o, r, d) { o.hidden = true; if (d) d(); } }; };
   var closing = false;
   function open(p) {
@@ -149,7 +196,8 @@
     if (overlay.hidden) M().caseOpen(overlay, opener ? opener.getBoundingClientRect() : null);
     document.body.style.overflow = 'hidden'; overlay.scrollTop = 0;
     document.title = p.title + ' | MAZE';
-    $('.close', overlay).focus();
+    // keep focus on the close button (accessibility), but show the ring only for keyboard users
+    var cl = $('.close', overlay); cl.classList.toggle('no-ring', !kbd); cl.focus();
   }
   function close(restore, then) {
     if (overlay.hidden || closing) { if (then) then(); return; }
