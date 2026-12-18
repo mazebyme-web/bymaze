@@ -113,6 +113,7 @@ img,svg{max-width:100%}
 .vC img{flex:1 1 0;min-width:0;height:100%;object-fit:contain;background:#1B1E1F}
 .vA{background:var(--navy)}.vB{background:var(--umber)}.vC{background:var(--bg);display:flex;gap:.4rem;padding:.6rem .6rem 4.5rem}.vD{background:var(--accent)}
 .soon .vis{background:none}
+.vis.fit{background:#1B1E1F;padding:1rem 1rem 6rem}
 .giant{position:absolute;font-weight:900;letter-spacing:-.04em;line-height:.8;pointer-events:none}
 .vA .giant{font-size:clamp(7rem,30vw,16rem);inset-inline-end:-.05em;top:-.05em;color:var(--bg);opacity:.55}
 .vB .giant{font-size:clamp(5rem,20vw,9rem);inset-inline-start:.1em;top:.1em;color:var(--bg)}
@@ -137,8 +138,8 @@ img,svg{max-width:100%}
   .tB .meta{inset-inline:auto;inset-inline-start:0;margin:0;max-width:85%}}
 
 .tile.cta{grid-column:span 2;grid-row:span 1}
-@media(min-width:600px){.tile.cta{grid-column:span 4}}
-@media(min-width:960px){.tile.cta{grid-column:span 2;grid-row:span 3}}
+@media(max-width:599px){.tB{grid-column:span 2}}
+@media(min-width:600px){.tile.cta{grid-column:span 2;grid-row:span 2}}
 .cta-box{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1rem;background:var(--ink);color:var(--bg);text-decoration:none;border:1px solid var(--ink);border-top:6px solid var(--accent);transition:background .25s}
 .cta-box .tech{color:var(--bg)}
 .cta-ttl{font-weight:900;font-size:clamp(1.3rem,3vw,2.2rem);line-height:1;letter-spacing:-.02em}

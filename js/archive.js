@@ -18,6 +18,7 @@
       pics.slice(0, p.type === 'C' ? 4 : 1).forEach(function (im) {
         var i = img(im.src, im.alt);
         if (im.pos) i.style.objectPosition = im.pos;
+        if (im.fit === 'contain') { i.style.objectFit = 'contain'; v.classList.add('fit'); }
         v.appendChild(i);
       });
       return v;

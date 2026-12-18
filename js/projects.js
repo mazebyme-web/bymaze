@@ -10,6 +10,7 @@
    n:      number shown on the card and in the case file
    hidden: true  -> not shown anywhere (the entry is kept for later)
    cover:  { src, alt, pos } -> image of the archive card (1600x800). pos is optional, e.g. '50% 30%'.
+           fit: 'contain' -> show the whole image on a dark background instead of cropping it (small banners, screens).
    tile:   [{ src, alt }]    -> images used ONLY on the archive card (type C shows up to 4 side by side).
                                 They never appear inside the case file.
                                 Card image order: cover, then tile, then images[0].
@@ -117,7 +118,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '03', type: 'C', cats: ['digital'], services: [],
+    id: 'law-banner', n: '03', type: 'B', cats: ['digital'], services: [],
     title: 'G’an Law · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
@@ -128,6 +129,7 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים' },
         { src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', narrow: true } ] }
     ],
+    cover: { src: 'assets/projects/law-banner/tile-mobile-1.webp', alt: 'פריים ראשון של הבאנר, מובייל', fit: 'contain' },
     tile: [
       { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון, דסקטופ' },
       { src: 'assets/projects/law-banner/tile-desktop-2.webp', alt: 'פריים שני, דסקטופ' },
