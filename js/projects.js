@@ -34,6 +34,7 @@
                        One screenshot per file. Crop long screenshots to 780x1688 from the top when preparing the file.
              narrow: true = max ~24rem wide, centred (full)
              A section without h continues the section before it (no line, small gap).
+             caption: 'Hebrew line' -> small line under the images of the section, right-aligned.
              Temporary text logo instead of a file (in a panel):
                { wordmark: 'RAFI', bg: '#F4F4EF', color: '#0E0E0E', alt: '...' }
                When the logo file arrives, replace it with { src, alt, bg }. No code change needed.
@@ -119,6 +120,9 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/rafi/06-onboarding-1.webp', alt: 'מסך אונבורדינג ראשון: בחירת דגל' },
         { src: 'assets/projects/rafi/07-onboarding-2.webp', alt: 'מסך אונבורדינג שני: ראפי מגיב ומוצג אחוז הבוחרים' },
         { src: 'assets/projects/rafi/08-onboarding-3.webp', alt: 'מסך אונבורדינג שלישי: ברוכים הבאים ושם הדגל' } ] },
+      { h: '', layout: 'screens', bg: '#F4F4EF', caption: 'הדמיה. המספרים והתגובות במסכים הם נתוני דוגמה.', images: [
+        { src: 'assets/projects/rafi/09-feed.webp', alt: 'הפיד: קרוסלת המובילים, "הדגלים דיברו" ופוסטים חדשים' },
+        { src: 'assets/projects/rafi/10-vote.webp', alt: 'שלושה כפתורי דגל ופס תוצאה' } ] },
       { h: 'TRUST BY DESIGN', text: 'אנונימיות בלי חיכוך: אפשר להירשם בלי מייל ובלי טלפון, עם שם כניסה פרטי וקוד של שש ספרות, ושם הדגל הציבורי נפרד משם הכניסה. ולצד האנונימיות, אחריות: כל פוסט נבדק לפני פרסום, יש דיווח וכללי קהילה קצרים.', layout: 'screens', bg: '#F4F4EF', images: [
         { src: 'assets/projects/rafi/11-signup.webp', alt: 'מסך הרשמה בלי מייל' } ] },
       { h: 'HOW IT WAS BUILT', text: 'האסטרטגיה, השם, הדמות הראשית, השפה העיצובית, הטון וכל ההחלטות: הסטודיו. הקוד והרחבת מערכת הדמויות נעשו בעבודה משותפת עם בינה מלאכותית, תחת ההכוונה של הסטודיו. ראפי עלה לאוויר בדצמבר 2026.' }
@@ -130,7 +134,7 @@ window.MAZE_PROJECTS = [
       'Own product, live since Dec 2026. No verified data yet. Do not add numbers or results.',
       'Use only screens and art from the green version. Nothing from the pink version except the palette collage.',
       'Logo file is in (logo.webp). The RAFI wordmark option stays available in the code.',
-      'Feed (09) and vote (10) screens are off the page until Maze approves (flag names, comments, numbers). After approval: crop 09-feed to 780x1688 from the top, add both in a section without h after THE PRODUCT, layout screens, bg #F4F4EF.',
+      'Feed (09) and vote (10) are shown as a mock-up with sample data (caption under them). Real data goes in a separate section later, only with enough active users.',
       'After the first month: update with verified numbers only (sign-ups, votes, posts, retention, user feedback)'
     ]
   },
