@@ -66,6 +66,48 @@ window.MAZE_PROJECTS = [
     notes: ['Client name only after written approval. Then title: "Israela Hailu · Full identity"', 'Add: logo grid, color/type board, content posts, email signature, client folder']
   },
   {
+    id: 'rafi', n: '02', type: 'A', cats: ['branding', 'digital'], services: [1, 3],
+    title: 'Rafi · Red flag? Ask Rafi',
+    label: 'Own product · Naming · Character · Web app',
+    desc: 'מוצר עצמאי של הסטודיו: שם, דמות, שפה עיצובית ואפליקציה חיה לקהילה שמצביעה על מצבים מדייטים ומזוגיות.',
+    lead: 'ראפי היא אפליקציה קהילתית ואנונימית שבה מספרים מצב מדייט, מזוגיות או מהחיים, והקהילה מצביעה: דגל אדום, תלוי בהקשר או דגל ירוק. מוצר עצמאי שיזמתי והובלתי, מהשם ועד אפליקציה חיה.',
+    cover: { src: 'assets/projects/rafi/00-cover.webp', alt: 'שלושה טלפונים עם מסכי האפליקציה: פתיחה, פיד ותוצאת הצבעה' },
+    sections: [
+      { h: 'THE CHALLENGE', text: 'הודעה מוזרה ממישהו שיצאת איתו, צילום מסך, ושליחה לקבוצה. אבל בקבוצה שלושה חברים שעונים מה שרוצים לשמוע, ולשתף ברשת חברתית עם שם ותמונה מרגיש חשוף מדי. חסר מקום לשאול הרבה אנשים, לקבל תשובה ברורה ולהישאר אנונימי. ושזה יהיה כיף, לא עוד פורום כבד.' },
+      { h: 'THE IDEA', text: 'כולנו היינו פעם הדגל האדום של מישהו. לכן בראפי כל משתמש הוא דגל: אין שמות ואין תמונות, רק שם דגל, והקהילה נקראת "הדגלים". שלושה דגלים ולא שניים, כי החיים לא שחור־לבן. דעת קהל ולא פסק דין. וצוחקים על המצב, אף פעם לא על מי ששאל.', layout: 'full', images: [
+        { src: 'assets/projects/rafi/01-flags.webp', alt: 'שלושת הדגלים, אדום, תלוי בהקשר וירוק, כמדבקות, לצד מדבקת שם דגל' } ] },
+      { h: 'THE NAME', text: 'השם הראשון, פז, נדחה בגלל ההתנגשות עם מותג מוכר. אחריו רפי, ובסוף ראפי: ארבע אותיות, בדיוק כמו בשם הלועזי, כדי ששתי השפות ייראו ויישמעו אותו דבר. בלוגו האותיות משולשות כמו דגלים, עם מסגרת מדבקה.', layout: 'panel', images: [
+        { src: 'assets/projects/rafi/logo.webp', alt: 'הלוגו של ראפי', bg: '#F4F4EF' } ] },
+      { h: 'THE CHARACTER', text: 'ראפי הוא דגל אדום קטן עם אופי גדול: חבר כן עם גבה מורמת, שלא שופט אלא מגיב. במקום לוגו שרק יושב בפינה, הוא נמצא בכל מסך. הגרסה הראשונה שלו הגבילה את עיצוב הממשק, ובעיצוב מחדש הוא קיבל שפת מדבקה שמתיישבת על כל רקע. מהדמות הראשית נבנתה סדרת מדבקות של הבעות ותנוחות, וכל הבעה משמשת רגע אחר באפליקציה.', layout: 'full', images: [
+        { src: 'assets/projects/rafi/02-stickers.webp', alt: 'גיליון מדבקות של ראפי בהבעות שונות' },
+        { src: 'assets/projects/rafi/03-before-after.webp', alt: 'ראפי לפני ואחרי העיצוב מחדש' } ] },
+      { h: 'DROPPED DIRECTIONS', text: 'הגרסה הראשונה של המותג הייתה ורודה, והרגישה נשית מדי למוצר שמיועד לכולם. אחריה נבדקו עשרות פלטות: שקטות, שמנת עם צבע עמוק, רקעים ניטרליים ושחור. הירוק בקבוק עם הליים נתן את מה שחיפשנו: רענן, ניטרלי מגדרית, ומשאיר לראפי האדום לבלוט.', layout: 'full', images: [
+        { src: 'assets/projects/rafi/04-palettes.webp', alt: 'קולאז׳ של פלטות הצבע שנבדקו בדרך לפלטה הסופית' } ] },
+      { h: 'THE SYSTEM', text: 'ירוק בקבוק כצבע ראשי, ליים כאקסנט ורקע ניטרלי בהיר. האדום שמור רק לראפי ולדגלים, כדי שיבלוט. השפה הגרפית היא מדבקות: כרטיסים לבנים עם מסגרת עבה וצל רך, וכפתורים עם עומק. הדמות והממשק מדברים באותה שפה.', layout: 'full', images: [
+        { src: 'assets/projects/rafi/05-brand.webp', alt: 'הלוגו בווריאציות, אייקון האפליקציה והפלטה הסופית' } ] },
+      { h: 'THE PRODUCT', text: 'אונבורדינג שהוא משחק: במקום מסכי הסבר, שלושה מסכים שמלמדים תוך כדי עשייה. בוחרים דגל, ראפי מגיב, ומיד רואים כמה בחרו כמוכם. הפיד מרגיש חברתי בלי להציג אנשים: מובילים, "הדגלים דיברו" ופוסטים שמחכים להצבעה. המספרים מוצגים, המצביעים לא. הצבעה בנגיעה אחת, ולצד "דגל או לא?" יש גם שאלה פתוחה, שבה עונים בתגובות.', layout: 'row', images: [
+        { src: 'assets/projects/rafi/09-feed.webp', alt: 'הפיד: קרוסלת המובילים, "הדגלים דיברו" ופוסטים חדשים' },
+        { src: 'assets/projects/rafi/10-vote.webp', alt: 'שלושה כפתורי דגל ופס תוצאה' } ] },
+      { h: '', layout: 'row', images: [
+        { src: 'assets/projects/rafi/06-onboarding-1.webp', alt: 'מסך אונבורדינג ראשון: בחירת דגל' },
+        { src: 'assets/projects/rafi/07-onboarding-2.webp', alt: 'מסך אונבורדינג שני: ראפי מגיב ומוצג אחוז הבוחרים' },
+        { src: 'assets/projects/rafi/08-onboarding-3.webp', alt: 'מסך אונבורדינג שלישי: ברוכים הבאים ושם הדגל' } ] },
+      { h: 'TRUST BY DESIGN', text: 'אנונימיות בלי חיכוך: אפשר להירשם בלי מייל ובלי טלפון, עם שם כניסה פרטי וקוד של שש ספרות, ושם הדגל הציבורי נפרד משם הכניסה. ולצד האנונימיות, אחריות: כל פוסט נבדק לפני פרסום, יש דיווח וכללי קהילה קצרים.', layout: 'row', images: [
+        { src: 'assets/projects/rafi/11-signup.webp', alt: 'מסך הרשמה בלי מייל' } ] },
+      { h: 'HOW IT WAS BUILT', text: 'האסטרטגיה, השם, הדמות הראשית, השפה העיצובית, הטון וכל ההחלטות: הסטודיו. הקוד והרחבת מערכת הדמויות נעשו בעבודה משותפת עם בינה מלאכותית, תחת ההכוונה של הסטודיו. ראפי עלה לאוויר בדצמבר 2026.' }
+    ],
+    images: [],
+    link: { href: 'https://askrafi.app', label: 'Visit askrafi.app' },
+    deliverables: ['Naming', 'Brand concept & tone of voice', 'Logo & app icon', 'Character design & sticker set', 'Color & sticker design system', 'UX/UI', 'Live web app (PWA)', 'Moderation & admin tools', 'Built with Claude · Next.js · Supabase'],
+    client: null,
+    notes: [
+      'Own product, live since Dec 2026. No verified data yet. Do not add numbers or results.',
+      'Use only screens and art from the green version. Nothing from the pink version except the palette collage.',
+      'Logo file is in (logo.webp). The RAFI wordmark option stays available in the code.',
+      'After the first month: update with verified numbers only (sign-ups, votes, posts, retention, user feedback)'
+    ]
+  },
+  {
     id: 'door-sticker', n: '02', type: 'B', cats: ['print'], hidden: true,
     title: 'Glass door sticker',
     label: 'Print · Door graphic',
@@ -75,7 +117,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '02', type: 'C', cats: ['digital'], services: [],
+    id: 'law-banner', n: '03', type: 'C', cats: ['digital'], services: [],
     title: 'G’an Law · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
