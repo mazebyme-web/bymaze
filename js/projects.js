@@ -18,12 +18,22 @@
                                 They never appear inside the case file.
                                 Card image order: cover, then tile, then images[0].
    lead:   opening line of the case file (falls back to desc)
-   link:   { href, label } -> optional link to a live product, shown at the end of the case file
-           (before the deliverables) as a secondary link. Opens in a new tab. No link -> nothing shown.
+   hero:   { src, alt, pos, fit } -> optional opening image of the case file (2:1, full column).
+           Without hero the cover is used. fit: 'contain' -> whole image on a dark surface, not cropped.
+   facts:  [{ k: 'ROLE', v: '...' }, ...] -> up to 4 quick facts under the opening image.
+           A Hebrew value is shown right-to-left on its own line. No facts -> no facts bar.
+   link:   { href, label } -> optional link to a live product, shown as a secondary button
+           under the facts. Opens in a new tab. No link -> nothing shown.
    sections: each section is
-             { h: 'TITLE', text: 'Hebrew text', layout: 'full' | 'row' | 'panel', images: [{ src, alt, bg, narrow }] }
-             full  = each image at column width       row   = 2-3 images side by side, same height
-             panel = image centred on a colour (bg)    narrow: true = max ~24rem wide, centred
+             { h: 'TITLE', text: 'Hebrew text', layout: 'full' | 'row' | 'panel' | 'screens', bg: '#hex', images: [{ src, alt, bg, narrow, width }] }
+             full    = each image at column width (portrait images stop at 85% of the screen height)
+             row     = 2-3 images with the same shape side by side, same height. One image -> screens
+             panel   = images centred on one colour surface (section bg, or the first image's bg)
+                       width: 's' -> small image (22rem)   width: 'l' -> full width of the surface
+             screens = phone screenshots on a surface (bg, default #F4F4EF), rounded, with a shadow.
+                       One screenshot per file. Crop long screenshots to 780x1688 from the top when preparing the file.
+             narrow: true = max ~24rem wide, centred (full)
+             A section without h continues the section before it (no line, small gap).
              Temporary text logo instead of a file (in a panel):
                { wordmark: 'RAFI', bg: '#F4F4EF', color: '#0E0E0E', alt: '...' }
                When the logo file arrives, replace it with { src, alt, bg }. No code change needed.
@@ -38,6 +48,12 @@ window.MAZE_PROJECTS = [
     label: 'Branding · Photography · Social · Website',
     desc: 'מיתוג מלא לעורכת דין: לוגו, שפה גרפית, יום צילום, סושיאל, כרטיס ביקור דיגיטלי ודף נחיתה.',
     lead: 'מיתוג מלא לעורכת דין, מהגדרת הערכים ועד דף הנחיתה, בשלושה שבועות.',
+    facts: [
+      { k: 'SCOPE', v: 'Full identity' },
+      { k: 'TIMELINE', v: '3 weeks' },
+      { k: 'CLIENT', v: 'עורכת דין' },
+      { k: 'SERVICES', v: 'Branding · Photo day · Social · Web' }
+    ],
     cover: { src: 'assets/projects/law-firm/00-cover.webp', alt: 'עורכת הדין בצילום סטודיו על רקע לבן, מחזיקה ז׳קט על הכתף' },
     sections: [
       { h: 'THE CHALLENGE', text: 'בעולם המשפט אין מקום להבטחות או למסרים מכירתיים. היה צריך לבנות נוכחות שנראית סמכותית ואמינה, ועדיין מזמינה לפנות.' },
@@ -59,10 +75,12 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/law-firm/10-story-brown.webp', alt: 'תבנית סטורי בחום עם סמל המותג' },
         { src: 'assets/projects/law-firm/11-story-navy.webp', alt: 'תבנית סטורי בכחול כהה עם סמל המותג' } ] },
       { h: 'TOUCHPOINTS', text: 'אותה שפה בכל מקום שבו פוגשים את המותג: דף נחיתה, וואטסאפ, פייסבוק וכרטיס ביקור דיגיטלי.', layout: 'full', images: [
-        { src: 'assets/projects/law-firm/12-landing.webp', alt: 'דף הנחיתה בלפטופ ובטלפון' },
+        { src: 'assets/projects/law-firm/12-landing.webp', alt: 'דף הנחיתה בלפטופ ובטלפון' } ] },
+      { h: '', layout: 'full', images: [
         { src: 'assets/projects/law-firm/13-whatsapp-cover.webp', alt: 'קאבר לוואטסאפ עסקי עם שם עורכת הדין ותמונה שלה' },
-        { src: 'assets/projects/law-firm/14-facebook-cover.webp', alt: 'קאבר לפייסבוק עם כותרת, פרטי קשר ותמונה של עורכת הדין' },
-        { src: 'assets/projects/law-firm/15-digital-card.webp', alt: 'כרטיס הביקור הדיגיטלי בטלפון', narrow: true } ] }
+        { src: 'assets/projects/law-firm/14-facebook-cover.webp', alt: 'קאבר לפייסבוק עם כותרת, פרטי קשר ותמונה של עורכת הדין' } ] },
+      { h: '', layout: 'panel', bg: '#1F3248', images: [
+        { src: 'assets/projects/law-firm/15-digital-card.webp', alt: 'כרטיס הביקור הדיגיטלי בטלפון', width: 's' } ] }
     ],
     images: [],
     deliverables: ['Logo', 'Color & graphic language', 'Photo day & editing', 'Social templates', 'WhatsApp Business & Facebook covers', 'Email signature', 'Digital business card', 'Landing page'],
@@ -71,43 +89,48 @@ window.MAZE_PROJECTS = [
   },
   {
     id: 'rafi', n: '02', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
-    title: 'Rafi · Red flag? Ask Rafi',
+    title: 'Rafi · Brand & app',
     label: 'Own product · Naming · Character · Web app',
     desc: 'מוצר עצמאי של הסטודיו: שם, דמות, שפה עיצובית ואפליקציה חיה לקהילה שמצביעה על מצבים מדייטים ומזוגיות.',
     lead: 'ראפי היא אפליקציה קהילתית ואנונימית שבה מספרים מצב מדייט, מזוגיות או מהחיים, והקהילה מצביעה: דגל אדום, תלוי בהקשר או דגל ירוק. מוצר עצמאי שיזמתי והובלתי, מהשם ועד אפליקציה חיה.',
     cover: { src: 'assets/projects/rafi/00-cover.webp', alt: 'שלושה טלפונים עם מסכי האפליקציה: פתיחה, פיד ותוצאת הצבעה' },
+    facts: [
+      { k: 'ROLE', v: 'Concept · Branding · Character · UX/UI · Product lead' },
+      { k: 'TYPE', v: 'Own product · Mobile web app' },
+      { k: 'YEAR', v: '2026' },
+      { k: 'STATUS', v: 'Live' }
+    ],
+    link: { href: 'https://askrafi.app', label: 'Visit askrafi.app' },
     sections: [
       { h: 'THE CHALLENGE', text: 'הודעה מוזרה ממישהו שיצאת איתו, צילום מסך, ושליחה לקבוצה. אבל בקבוצה שלושה חברים שעונים מה שרוצים לשמוע, ולשתף ברשת חברתית עם שם ותמונה מרגיש חשוף מדי. חסר מקום לשאול הרבה אנשים, לקבל תשובה ברורה ולהישאר אנונימי. ושזה יהיה כיף, לא עוד פורום כבד.' },
-      { h: 'THE IDEA', text: 'כולנו היינו פעם הדגל האדום של מישהו. לכן בראפי כל משתמש הוא דגל: אין שמות ואין תמונות, רק שם דגל, והקהילה נקראת "הדגלים". שלושה דגלים ולא שניים, כי החיים לא שחור־לבן. דעת קהל ולא פסק דין. וצוחקים על המצב, אף פעם לא על מי ששאל.', layout: 'full', images: [
+      { h: 'THE IDEA', text: 'כולנו היינו פעם הדגל האדום של מישהו. לכן בראפי כל משתמש הוא דגל: אין שמות ואין תמונות, רק שם דגל, והקהילה נקראת "הדגלים". שלושה דגלים ולא שניים, כי החיים לא שחור־לבן. דעת קהל ולא פסק דין. וצוחקים על המצב, אף פעם לא על מי ששאל.', layout: 'panel', bg: '#F4F4EF', images: [
         { src: 'assets/projects/rafi/01-flags.webp', alt: 'שלושת הדגלים, אדום, תלוי בהקשר וירוק, כמדבקות, לצד מדבקת שם דגל' } ] },
       { h: 'THE NAME', text: 'השם הראשון, פז, נדחה בגלל ההתנגשות עם מותג מוכר. אחריו רפי, ובסוף ראפי: ארבע אותיות, בדיוק כמו בשם הלועזי, כדי ששתי השפות ייראו ויישמעו אותו דבר. בלוגו האותיות משולשות כמו דגלים, עם מסגרת מדבקה.', layout: 'panel', images: [
-        { src: 'assets/projects/rafi/logo.webp', alt: 'הלוגו של ראפי', bg: '#F4F4EF' } ] },
+        { src: 'assets/projects/rafi/logo.webp', alt: 'הלוגו של ראפי', bg: '#F4F4EF', width: 's' } ] },
       { h: 'THE CHARACTER', text: 'ראפי הוא דגל אדום קטן עם אופי גדול: חבר כן עם גבה מורמת, שלא שופט אלא מגיב. במקום לוגו שרק יושב בפינה, הוא נמצא בכל מסך. הגרסה הראשונה שלו הגבילה את עיצוב הממשק, ובעיצוב מחדש הוא קיבל שפת מדבקה שמתיישבת על כל רקע. מהדמות הראשית נבנתה סדרת מדבקות של הבעות ותנוחות, וכל הבעה משמשת רגע אחר באפליקציה.', layout: 'full', images: [
-        { src: 'assets/projects/rafi/02-stickers.webp', alt: 'גיליון מדבקות של ראפי בהבעות שונות' },
+        { src: 'assets/projects/rafi/02-stickers.webp', alt: 'גיליון מדבקות של ראפי בהבעות שונות' } ] },
+      { h: '', layout: 'panel', bg: '#F4F4EF', images: [
         { src: 'assets/projects/rafi/03-before-after.webp', alt: 'ראפי לפני ואחרי העיצוב מחדש' } ] },
       { h: 'DROPPED DIRECTIONS', text: 'הגרסה הראשונה של המותג הייתה ורודה, והרגישה נשית מדי למוצר שמיועד לכולם. אחריה נבדקו עשרות פלטות: שקטות, שמנת עם צבע עמוק, רקעים ניטרליים ושחור. הירוק בקבוק עם הליים נתן את מה שחיפשנו: רענן, ניטרלי מגדרית, ומשאיר לראפי האדום לבלוט.', layout: 'full', images: [
         { src: 'assets/projects/rafi/04-palettes.webp', alt: 'קולאז׳ של פלטות הצבע שנבדקו בדרך לפלטה הסופית' } ] },
       { h: 'THE SYSTEM', text: 'ירוק בקבוק כצבע ראשי, ליים כאקסנט ורקע ניטרלי בהיר. האדום שמור רק לראפי ולדגלים, כדי שיבלוט. השפה הגרפית היא מדבקות: כרטיסים לבנים עם מסגרת עבה וצל רך, וכפתורים עם עומק. הדמות והממשק מדברים באותה שפה.', layout: 'full', images: [
         { src: 'assets/projects/rafi/05-brand.webp', alt: 'הלוגו בווריאציות, אייקון האפליקציה והפלטה הסופית' } ] },
-      { h: 'THE PRODUCT', text: 'אונבורדינג שהוא משחק: במקום מסכי הסבר, שלושה מסכים שמלמדים תוך כדי עשייה. בוחרים דגל, ראפי מגיב, ומיד רואים כמה בחרו כמוכם. הפיד מרגיש חברתי בלי להציג אנשים: מובילים, "הדגלים דיברו" ופוסטים שמחכים להצבעה. המספרים מוצגים, המצביעים לא. הצבעה בנגיעה אחת, ולצד "דגל או לא?" יש גם שאלה פתוחה, שבה עונים בתגובות.', layout: 'row', images: [
-        { src: 'assets/projects/rafi/09-feed.webp', alt: 'הפיד: קרוסלת המובילים, "הדגלים דיברו" ופוסטים חדשים' },
-        { src: 'assets/projects/rafi/10-vote.webp', alt: 'שלושה כפתורי דגל ופס תוצאה' } ] },
-      { h: '', layout: 'row', images: [
+      { h: 'THE PRODUCT', text: 'אונבורדינג שהוא משחק: במקום מסכי הסבר, שלושה מסכים שמלמדים תוך כדי עשייה. בוחרים דגל, ראפי מגיב, ומיד רואים כמה בחרו כמוכם. הפיד מרגיש חברתי בלי להציג אנשים: מובילים, "הדגלים דיברו" ופוסטים שמחכים להצבעה. המספרים מוצגים, המצביעים לא. הצבעה בנגיעה אחת, ולצד "דגל או לא?" יש גם שאלה פתוחה, שבה עונים בתגובות.', layout: 'screens', bg: '#11221C', images: [
         { src: 'assets/projects/rafi/06-onboarding-1.webp', alt: 'מסך אונבורדינג ראשון: בחירת דגל' },
         { src: 'assets/projects/rafi/07-onboarding-2.webp', alt: 'מסך אונבורדינג שני: ראפי מגיב ומוצג אחוז הבוחרים' },
         { src: 'assets/projects/rafi/08-onboarding-3.webp', alt: 'מסך אונבורדינג שלישי: ברוכים הבאים ושם הדגל' } ] },
-      { h: 'TRUST BY DESIGN', text: 'אנונימיות בלי חיכוך: אפשר להירשם בלי מייל ובלי טלפון, עם שם כניסה פרטי וקוד של שש ספרות, ושם הדגל הציבורי נפרד משם הכניסה. ולצד האנונימיות, אחריות: כל פוסט נבדק לפני פרסום, יש דיווח וכללי קהילה קצרים.', layout: 'row', images: [
+      { h: 'TRUST BY DESIGN', text: 'אנונימיות בלי חיכוך: אפשר להירשם בלי מייל ובלי טלפון, עם שם כניסה פרטי וקוד של שש ספרות, ושם הדגל הציבורי נפרד משם הכניסה. ולצד האנונימיות, אחריות: כל פוסט נבדק לפני פרסום, יש דיווח וכללי קהילה קצרים.', layout: 'screens', bg: '#F4F4EF', images: [
         { src: 'assets/projects/rafi/11-signup.webp', alt: 'מסך הרשמה בלי מייל' } ] },
       { h: 'HOW IT WAS BUILT', text: 'האסטרטגיה, השם, הדמות הראשית, השפה העיצובית, הטון וכל ההחלטות: הסטודיו. הקוד והרחבת מערכת הדמויות נעשו בעבודה משותפת עם בינה מלאכותית, תחת ההכוונה של הסטודיו. ראפי עלה לאוויר בדצמבר 2026.' }
     ],
     images: [],
-    link: { href: 'https://askrafi.app', label: 'Visit askrafi.app' },
     deliverables: ['Naming', 'Brand concept & tone of voice', 'Logo & app icon', 'Character design & sticker set', 'Color & sticker design system', 'UX/UI', 'Live web app (PWA)', 'Moderation & admin tools', 'Built with Claude · Next.js · Supabase'],
     client: null,
     notes: [
       'Own product, live since Dec 2026. No verified data yet. Do not add numbers or results.',
       'Use only screens and art from the green version. Nothing from the pink version except the palette collage.',
       'Logo file is in (logo.webp). The RAFI wordmark option stays available in the code.',
+      'Feed (09) and vote (10) screens are off the page until Maze approves (flag names, comments, numbers). After approval: crop 09-feed to 780x1688 from the top, add both in a section without h after THE PRODUCT, layout screens, bg #F4F4EF.',
       'After the first month: update with verified numbers only (sign-ups, votes, posts, retention, user feedback)'
     ]
   },
@@ -128,11 +151,17 @@ window.MAZE_PROJECTS = [
     lead: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה, בשני פורמטים: דסקטופ ומובייל.',
     sections: [
       { h: 'THE IDEA', text: 'שני פריימים, שני תפקידים. הראשון בונה אמון: ניסיון ותחומי התמחות בדיני תעבורה. השני מביא חדשות: סניף חדש באשדוד, ומספר טלפון לפנייה.' },
-      { h: 'DESIGN DECISION', text: 'מובייל הוא לא גרסה מוקטנת. לכל פורמט נבנתה קומפוזיציה משלו, כדי שהכותרת תישאר הדבר הראשון שקוראים גם במסך קטן.', layout: 'full', images: [
-        { src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים' },
-        { src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', narrow: true } ] }
+      { h: 'DESIGN DECISION', text: 'מובייל הוא לא גרסה מוקטנת. לכל פורמט נבנתה קומפוזיציה משלו, כדי שהכותרת תישאר הדבר הראשון שקוראים גם במסך קטן.', layout: 'panel', bg: '#1C1F21', images: [
+        { src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים', width: 'l' },
+        { src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', width: 's' } ] }
     ],
     cover: { src: 'assets/projects/law-banner/tile-mobile-1.webp', alt: 'פריים ראשון של הבאנר, מובייל', fit: 'contain' },
+    hero: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
+    facts: [
+      { k: 'CLIENT', v: 'אברהם ג׳אן' },
+      { k: 'PLACEMENT', v: 'פוסטה' },
+      { k: 'FORMATS', v: 'Desktop 1000×300 · Mobile 320×200' }
+    ],
     tile: [
       { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון, דסקטופ' },
       { src: 'assets/projects/law-banner/tile-desktop-2.webp', alt: 'פריים שני, דסקטופ' },
