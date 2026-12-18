@@ -159,6 +159,9 @@ img,svg{max-width:100%}
 .cs-fig.narrow{max-width:24rem;margin-inline:auto;width:100%}
 .cs-panel{display:grid;place-items:center;padding:clamp(2rem,8vw,5rem)}
 .cs-panel img{max-width:34rem}
+.cs-wordmark{display:block;max-width:100%;font:900 clamp(3rem,12vw,7rem)/1 var(--font);letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere}
+.cs-link-p{margin:1rem 0 0}
+.cs-link{color:var(--ink);text-decoration:underline;text-underline-offset:.2em;font:600 .85rem/1.4 var(--font);letter-spacing:.08em;text-transform:uppercase}
 .cs-row{display:flex;gap:.6rem;align-items:flex-start}
 .cs-row .cs-fig{flex:var(--ar,1) 1 0;min-width:0}
 @media(max-width:599px){

@@ -14,10 +14,15 @@
                                 They never appear inside the case file.
                                 Card image order: cover, then tile, then images[0].
    lead:   opening line of the case file (falls back to desc)
+   link:   { href, label } -> optional link to a live product, shown at the end of the case file
+           (before the deliverables) as a secondary link. Opens in a new tab. No link -> nothing shown.
    sections: each section is
              { h: 'TITLE', text: 'Hebrew text', layout: 'full' | 'row' | 'panel', images: [{ src, alt, bg, narrow }] }
              full  = each image at column width       row   = 2-3 images side by side, same height
              panel = image centred on a colour (bg)    narrow: true = max ~24rem wide, centred
+             Temporary text logo instead of a file (in a panel):
+               { wordmark: 'RAFI', bg: '#F4F4EF', color: '#0E0E0E', alt: '...' }
+               When the logo file arrives, replace it with { src, alt, bg }. No code change needed.
              text and h are optional. The old format ['Title', 'text'] still works.
    images: extra images shown at the end of the case file (if not already used in a section)
    client: fill in only after the client approved showing the name.
