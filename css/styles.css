@@ -43,8 +43,8 @@ img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
-.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:20}
-.skip:focus{inset-inline-start:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
 
 .tech{margin:0;font:var(--t-label);letter-spacing:.14em;color:var(--sand);text-transform:uppercase}
 .big{font:var(--t-display);letter-spacing:-.03em;margin:0}
