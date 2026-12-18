@@ -25,8 +25,6 @@
     document.documentElement.classList.add('motion');
     setTimeout(function () { if (!window.MAZE_MOTION) document.documentElement.classList.remove('motion'); }, 3000);
   }
-  // returning visitor: the Gate kicker says WELCOME BACK. (set before the first paint, so nothing jumps)
-  try { if (localStorage.getItem('maze-visit-v1')) document.documentElement.classList.add('returning'); else localStorage.setItem('maze-visit-v1', '1'); } catch (e) {}
 </script>
 <link rel="stylesheet" href="https://use.typekit.net/yet5abx.css">
 <link rel="stylesheet" href="css/styles.css">
@@ -59,7 +57,6 @@
 <!-- 01 · THE GATE -->
 <section id="gate" class="room" data-room="gate" aria-labelledby="h-gate">
   <div class="tech-row" aria-hidden="true"><span>N° 001 · THE GATE</span><span>GRAPHIC DESIGN / BRANDING / WEB</span><span>ISRAEL · 2026</span></div>
-  <p class="kicker"><span class="k-new">MAZE - graphic design &amp; branding studio</span><span class="k-back">WELCOME BACK.</span></p>
   <div class="reveal-wrap" id="reveal">
     <p class="under" aria-hidden="true">BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT</p>
     <h1 id="h-gate" class="big fit"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span>DOORS.</span></span></h1>
@@ -141,15 +138,16 @@
   <div class="meet split">
     <p class="tech split-l">ABOUT</p>
     <div class="about-txt split-r">
-      <h3 class="he-h" lang="he" dir="rtl">מאחורי MAZE</h3>
+      <h3 class="he-h" lang="he" dir="rtl">מאחורי הסטודיו</h3>
       <p class="he" lang="he" dir="rtl">MAZE הוא סטודיו עצמאי לעיצוב גרפי ומיתוג, שעובד עם עסקים, יזמים ומותגים. כל פרויקט מתחיל בחשיבה ובקונספט, וממשיך לטיפוגרפיה, לזהות ולכל היישומים שהעסק צריך.</p>
       <a class="ig-profile" href="https://instagram.com/bymazedesign" target="_blank" rel="noopener" aria-label="MAZE on Instagram, @bymazedesign (opens Instagram)">
         <span class="ig-avatar"><img id="ig-avatar" src="assets/instagram/profile.webp" alt="" width="96" height="96"></span>
         <span class="ig-name">@bymazedesign ↗</span>
       </a>
     </div>
-    <!-- Replace with your photo: <img class="portrait" src="assets/portrait.webp" alt="מזל טדסה, המעצבת מאחורי MAZE"> -->
-    <div class="portrait" role="img" aria-label="Portrait - coming soon"><span>PORTRAIT</span></div>
+    <!-- Portrait: when assets/about/portrait.webp (4:5, 900x1125) arrives, add it here:
+         <img class="portrait" src="assets/about/portrait.webp" alt="..." width="900" height="1125" loading="lazy">
+         and give .meet the class "has-portrait". Until then the section has no picture. -->
   </div>
 
 
@@ -177,7 +175,7 @@
       </ol>
     </div>
     <form id="cform" class="cform" lang="he" dir="rtl" novalidate>
-      <p class="tech" dir="ltr" lang="en">SEND A MESSAGE</p>
+      <h3 class="he-h c-form-h">SEND A MESSAGE</h3>
       <label>שם<input name="name" autocomplete="name" required></label>
       <label>טלפון או מייל<input name="contact" inputmode="email" autocomplete="off" required></label>
       <label>ספרו בקצרה על הפרויקט<textarea name="msg" rows="5" required></textarea></label>
