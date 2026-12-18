@@ -152,8 +152,13 @@
     (p.sections || []).forEach(function (s) {
       if (Array.isArray(s)) s = { h: s[0], text: s[1] };
       var sec = el('section', 'cs ' + (s.h ? 'cs--head' : 'cs--cont') + ' cs--' + (s.layout || 'text'));
-      if (s.h) sec.appendChild(el('h3', 'cs-h', s.h));
-      if (s.text) sec.appendChild(he('p', 'he cs-txt', s.text));
+      if (s.h || s.text) {
+        // title and text side by side; the title stays in view only while its own text scrolls
+        var hd = el('div', 'cs-head');
+        if (s.h) hd.appendChild(el('h3', 'cs-h', s.h));
+        if (s.text) hd.appendChild(he('p', 'he cs-txt', s.text));
+        sec.appendChild(hd);
+      }
       (s.images || []).forEach(function (im) { if (im.src) used[im.src] = true; });
       var pics = sectionImages(s); if (pics) { pics.classList.add('cs-media'); sec.appendChild(pics); }
       if (s.caption) sec.appendChild(he('p', 'cs-cap', s.caption));
