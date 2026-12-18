@@ -56,6 +56,7 @@
   ca.appendChild(el('strong', 'cta-ttl', 'Let’s make yours.'));
   ca.appendChild(he('span', 'cta-he', 'הפרויקט הבא יכול להיות שלכם ←'));
   cta.appendChild(ca); grid.appendChild(cta);
+  if (window.MAZE_MOTION && window.MAZE_MOTION.cells) window.MAZE_MOTION.cells(grid);
 
   // ---- filters (hidden for now; the Gate index uses them)
   var count = $('#arch-count'), empty = $('#arch-empty');
