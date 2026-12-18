@@ -287,6 +287,18 @@ a.cell,button.cell{color:inherit;text-decoration:none}
 .cs-next-n{font:900 clamp(20px,2vw,28px)/1.15 var(--font);letter-spacing:-.01em;text-align:left;direction:ltr}
 .cs-next:hover .cs-next-n{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:2px}
 
+/* ---- 12 · lightbox ---- */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(20,22,23,.96);display:grid;place-items:center;padding:4vh 4vw}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:92vh;object-fit:contain;display:block}
+.lb-cap{position:absolute;right:24px;bottom:20px;max-width:min(40rem,calc(100% - 48px));font:var(--t-small-he);color:var(--ink)}
+.lb-cap b{font:var(--t-label);letter-spacing:.14em;color:var(--sand);margin-left:8px}
+.lb-btn{position:absolute;width:48px;height:48px;border:1px solid var(--line);background:rgba(43,47,48,.8);color:var(--ink);font:400 22px/1 var(--font);cursor:pointer}
+.lb-btn:hover{background:var(--umber)}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:16px;top:50%;margin-top:-24px}
+.lb-next{right:16px;top:50%;margin-top:-24px}
+
 /* ---- 13 · tablet & mobile: see the end of the file ---- */
 
 /* ---- 14 · legal pages ---- */
