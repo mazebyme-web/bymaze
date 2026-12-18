@@ -110,18 +110,22 @@
     requestAnimationFrame(frame);
   }
 
-  // gate opening: the headline rises word by word, the strip decodes; any click, scroll or key skips to the end
+  // gate opening; any click, scroll or key skips to the end
   var h1 = $('#h-gate'), EVS = ['pointerdown', 'wheel', 'keydown', 'touchstart'];
+  var gateUps = $$('#gate > .he, #gate > .index-row, #gate > .ix-out, #gate > .row');
+  gateUps.forEach(function (el) { el.classList.add('m-up'); });
   h1._wi = splitWords(h1);
   root.classList.add('m-ready');
-  decode($('#gate .strip'), 400, 0);
+  decode($('#gate .tech-row'), 400, 0);
   words(h1, 120);
+  gateUps.forEach(function (el, i) { up(el, 950 + i * 120); });
   var skipped = false;
   function skip() {
     if (skipped) return; skipped = true;
     root.classList.add('m-skip');
     running.slice().forEach(function (f) { f(); });
     h1.classList.add('is-in', 'm-done');
+    gateUps.forEach(function (el) { el.classList.add('is-in'); });
     off();
     setTimeout(function () { root.classList.remove('m-skip'); }, 60);
   }
@@ -130,25 +134,35 @@
   setTimeout(off, 2000);
   if (scrollY > 40) skip();
 
-  // cells enter once: fade and 8px up, 240ms, 40ms apart within the same row
+  // section entrances, once per element
+  var outside = function (el) { return !el.closest('#gate, #case, .tile'); };
+  var heads = $$('.mid, .big').filter(outside);
+  var techs = $$('.tech').filter(outside);
+  var groups = $$('.steps, .svc, .lab-grid');
+  var ups = $$('.he, .he-h').filter(outside).filter(function (el) { return !el.closest('.exp, .steps, .svc'); });
+
+  heads.forEach(function (el) { el._wi = splitWords(el); });
+  ups.forEach(function (el) { el.classList.add('m-up'); });
+  groups.forEach(function (g) { $$(':scope > li, :scope > .exp', g).forEach(function (el) { el.classList.add('m-up'); }); });
+  $$('.tile', $('#grid')).forEach(function (t) { t.classList.add('m-tile'); });
+
   var io = new IntersectionObserver(function (entries) {
-    var rows = {};
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      var top = Math.round(e.boundingClientRect.top / 8);
-      (rows[top] = rows[top] || []).push(e.target);
+      var el = e.target; io.unobserve(el);
+      if (el._wi) words(el, 0);
+      else if (el.classList.contains('tech')) decode(el, 450, 0);
+      else if (el.id === 'grid') {
+        $$('.tile:not([hidden])', el).forEach(function (t, i) {
+          t.style.animationDelay = (i * 60) + 'ms';
+          t.classList.remove('in'); void t.offsetWidth; t.classList.add('in', 'in-view');
+        });
+      } else if (groups.indexOf(el) > -1) {
+        $$(':scope > li, :scope > .exp', el).forEach(function (c, i) { up(c, i * 60); });
+      } else up(el, 0);
     });
-    Object.keys(rows).forEach(function (k) {
-      rows[k].sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; })
-        .forEach(function (el, i) { el.style.transitionDelay = (i * 40) + 'ms'; el.classList.add('is-in'); });
-    });
-  }, { threshold: 0.05 });
-  function cells(scope) {
-    $$('.cell, .grid .tile', scope).forEach(function (el) { el.classList.add('m-cell'); io.observe(el); });
-  }
-  window.MAZE_MOTION.cells = cells;
-  cells(document.getElementById('world'));
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  heads.concat(techs, groups, ups, [$('#grid')]).forEach(function (el) { if (el) io.observe(el); });
 
   // magnetic buttons, mouse only
   if (fine) {

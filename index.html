@@ -52,114 +52,70 @@
   </nav>
 </header>
 
-<main id="world" class="page">
+<main id="world">
 
-<!-- BOARD 1 · GATE + WORK -->
-<section id="gate" class="zone" data-room="gate" aria-labelledby="h-gate">
-  <div class="strip">
-    <p class="tech">N° 001 · THE GATE</p>
-    <p class="tech strip-r">GRAPHIC DESIGN / BRANDING / WEB · ISRAEL · 2026</p>
+<!-- 01 · THE GATE -->
+<section id="gate" class="room" data-room="gate" aria-labelledby="h-gate">
+  <div class="tech-row" aria-hidden="true"><span>N° 001 · THE GATE</span><span>GRAPHIC DESIGN / BRANDING / WEB</span><span>ISRAEL · 2026</span></div>
+  <div class="reveal-wrap" id="reveal">
+    <p class="under" aria-hidden="true">BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT</p>
+    <h1 id="h-gate" class="big fit"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span class="hl">DOORS.</span></span></h1>
   </div>
-  <div class="board board--gate">
-    <!-- A · headline -->
-    <div class="cell cell--a">
-      <div class="reveal-wrap" id="reveal">
-        <p class="under" aria-hidden="true">BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT BRANDING IDENTITY LOGO TYPE WEB PRINT</p>
-        <h1 id="h-gate" class="big fit" data-rows="5" data-reserve="36"><span class="ln"><span>GOOD</span> <span>DESIGN</span></span> <span class="ln"><span>OPENS</span> <span class="hl">DOORS.</span></span></h1>
-      </div>
-      <p class="hint cell-b" lang="he" dir="rtl">העבירו את העכבר על הכותרת, או געו בה, וגלו מה הסטודיו עושה.</p>
-    </div>
-    <!-- B · intro + actions -->
-    <div class="cell cell--b">
-      <p class="lead-he" lang="he" dir="rtl">מיתוג, אתרים ותוכן לעסקים קטנים, כדי שייראו מקצועיים מהרגע הראשון.</p>
-      <div class="row cell-b">
-        <a class="btn" href="#cform" lang="he" dir="rtl">בואו נדבר</a>
-        <a class="btn solid" href="#archive" lang="he" dir="rtl">לעבודות</a>
-      </div>
-    </div>
-    <!-- C · index -->
-    <div class="cell cell--c">
-      <ol class="index-col" id="ix" aria-label="Services">
-        <li><button type="button" data-cat="branding" aria-controls="ix-out">01 · BRANDING</button></li>
-        <li><button type="button" data-cat="digital" aria-controls="ix-out">02 · DIGITAL</button></li>
-        <li><button type="button" data-cat="print" aria-controls="ix-out">03 · PRINT</button></li>
-      </ol>
-      <div class="ix-out" id="ix-out" aria-live="polite"></div>
-    </div>
+  <p class="he" lang="he" dir="rtl">מיתוג, אתרים ותוכן לעסקים קטנים, כדי שייראו מקצועיים מהרגע הראשון.</p>
+  <ol class="index-row" id="ix" aria-label="Services">
+    <li><button type="button" data-cat="branding" aria-controls="ix-out">01 BRANDING</button></li>
+    <li><button type="button" data-cat="digital" aria-controls="ix-out">02 DIGITAL</button></li>
+    <li><button type="button" data-cat="print" aria-controls="ix-out">03 PRINT</button></li>
+  </ol>
+  <div class="ix-out" id="ix-out" aria-live="polite"></div>
+  <div class="row">
+    <a class="btn solid" href="#archive" lang="he" dir="rtl">לעבודות</a>
+    <a class="btn" href="#cform" lang="he" dir="rtl">בואו נדבר</a>
   </div>
+  <p class="hint he-line" lang="he" dir="rtl">העבירו את העכבר על הכותרת, או געו בה, וגלו מה הסטודיו עושה.</p>
 </section>
 
-<section id="archive" class="zone" data-room="archive" aria-labelledby="h-archive">
-  <div class="strip" id="h-archive" tabindex="-1">
-    <p class="tech">N° 002 · THE ARCHIVE</p>
-    <p class="strip-he" lang="he" dir="rtl">פרויקטים נבחרים: מיתוג, דיגיטל ודפוס.</p>
+<!-- 03 · THE ARCHIVE -->
+<section id="archive" class="room" data-room="archive" aria-labelledby="h-archive">
+  <div class="room-head arch-head">
+    <div>
+      <p class="tech">N° 002 · THE ARCHIVE</p>
+      <h2 id="h-archive" class="mid">THE PROJECT <span class="hl">ARCHIVE</span></h2>
+      <p class="he" lang="he" dir="rtl">פרויקטים נבחרים: מיתוג, דיגיטל ודפוס.</p>
+    </div>
+    <p class="arch-count" id="arch-count" role="status" lang="he" dir="rtl" hidden></p>
   </div>
-  <p class="arch-count" id="arch-count" role="status" lang="he" dir="rtl" hidden></p>
   <div class="filters" hidden role="group" aria-label="סינון פרויקטים לפי תחום" lang="he" dir="rtl">
     <button type="button" data-f="all" aria-pressed="true">הכול</button>
     <button type="button" data-f="branding" aria-pressed="false">מיתוג</button>
     <button type="button" data-f="digital" aria-pressed="false">דיגיטל</button>
     <button type="button" data-f="print" aria-pressed="false">דפוס</button>
   </div>
-  <ul id="grid" class="board board--work grid"></ul>
+  <ul id="grid" class="grid"></ul>
   <p id="arch-empty" class="note" lang="he" dir="rtl" hidden>עוד אין כאן פרויקטים. <button type="button" class="lnk" data-f="all">להצגת כל הפרויקטים</button></p>
 </section>
 
-<!-- CASE FILE (opens over the page, address: #project-<id>) -->
+<!-- CASE FILE (opens over the archive, address: #project-<id>) -->
 <div id="case" class="case" role="dialog" aria-modal="true" aria-labelledby="h-case" hidden>
-  <div class="case-in page">
-    <div class="strip strip--case">
-      <p class="tech" id="case-label"></p>
-      <a class="close" href="#archive" lang="he" dir="rtl">→ חזרה לעבודות</a>
-    </div>
+  <div class="case-in">
+    <a class="close" href="#archive" lang="he" dir="rtl">→ חזרה לעבודות</a>
+    <h2 id="h-case" class="mid">THE CASE FILE</h2>
     <div id="case-body"></div>
   </div>
 </div>
 
-<!-- LIGHTBOX (opens over the case file) -->
-<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת" hidden>
-  <img id="lb-img" alt="">
-  <p class="lb-cap" id="lb-cap" lang="he" dir="rtl"></p>
-  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="סגירה">×</button>
-  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="התמונה הקודמת">←</button>
-  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="התמונה הבאה">→</button>
-</div>
-
-<!-- BOARD 2 · STUDIO + EXIT -->
-<section id="studio" class="zone" data-room="studio" aria-label="The studio">
-  <div class="strip">
-    <p class="tech">N° 003 · THE STUDIO</p>
-    <p class="strip-he" lang="he" dir="rtl">מי עומדת מאחורי הסטודיו ואיך עובדים.</p>
+<!-- 04 · THE LAB -->
+<section id="lab" class="room" data-room="lab" aria-labelledby="h-lab">
+  <div class="room-head">
+    <p class="tech">N° 003 · THE LAB</p>
+    <h2 id="h-lab" class="mid"><span class="hl">PLAY</span> WITH DESIGN.</h2>
+    <p class="he" lang="he" dir="rtl">ניסוי קצר בטיפוגרפיה. אפשר לשחק, להתחיל מחדש או פשוט להמשיך לגלול.</p>
   </div>
-  <div class="board board--studio">
-    <!-- D · about -->
-    <div class="cell cell--d">
-      <p class="tech">ABOUT</p>
-      <div class="cell-b">
-        <h3 class="he-h" lang="he" dir="rtl">מאחורי הסטודיו</h3>
-        <p class="body-he" lang="he" dir="rtl">MAZE הוא סטודיו עצמאי לעיצוב גרפי ומיתוג, שעובד עם עסקים, יזמים ומותגים. כל פרויקט מתחיל בחשיבה ובקונספט, וממשיך לטיפוגרפיה, לזהות ולכל היישומים שהעסק צריך.</p>
-        <a class="ig-profile" href="https://instagram.com/bymazedesign" target="_blank" rel="noopener" aria-label="MAZE on Instagram, @bymazedesign (opens Instagram)">
-          <span class="ig-name" dir="ltr">@bymazedesign ↗</span>
-          <span class="ig-avatar"><img id="ig-avatar" src="assets/instagram/profile.webp" alt="" width="96" height="96"></span>
-        </a>
-      </div>
-      <!-- Portrait: comes in a separate brief when assets/about/portrait.webp arrives. No placeholder until then. -->
-    </div>
-    <!-- E · how it works -->
-    <div class="cell cell--e">
-      <p class="tech">HOW IT WORKS</p>
-      <ol class="steps cell-b" dir="rtl">
-        <li lang="he" dir="rtl"><i>01</i><b>היכרות</b><span>שיחה קצרה על העסק, הקהל והצורך.</span></li>
-        <li lang="he" dir="rtl"><i>02</i><b>קונספט</b><span>כיוון עיצובי ברור, עם ההיגיון שמאחוריו.</span></li>
-        <li lang="he" dir="rtl"><i>03</i><b>עיצוב ודיוק</b><span>פיתוח, תיקונים והתאמה לכל היישומים.</span></li>
-        <li lang="he" dir="rtl"><i>04</i><b>מסירה</b><span>קבצים מסודרים, מוכנים לשימוש.</span></li>
-      </ol>
-    </div>
-    <!-- F · lab -->
-    <article id="lab" class="cell cell--f exp" data-room="lab" aria-labelledby="h-type">
+  <div class="lab-grid">
+    <article class="exp" aria-labelledby="h-type">
       <p class="tech">EXPERIMENT 01</p>
-      <h3 id="h-type" class="exp-t">TYPE PLAYGROUND</h3>
-      <p class="small-he" lang="he" dir="rtl">כתבו מילה ושחקו במשקל, בגודל ובריווח שלה.</p>
+      <h3 id="h-type">TYPE PLAYGROUND</h3>
+      <p class="he" lang="he" dir="rtl">כתבו מילה ושחקו במשקל, בגודל ובריווח שלה.</p>
       <div class="type-stage" id="type-stage" aria-hidden="true"></div>
       <div class="ctrls">
         <label lang="he" dir="rtl">מילה<input id="type-word" maxlength="12" value="MAZE" autocomplete="off" spellcheck="false"></label>
@@ -167,75 +123,90 @@
         <label lang="he" dir="rtl">גודל<input type="range" id="type-s" min="40" max="160" value="120"></label>
         <label lang="he" dir="rtl">ריווח<input type="range" id="type-t" min="-10" max="40" value="-4"></label>
       </div>
-      <div class="lab-acts" lang="he" dir="rtl"><button type="button" class="lnk-ui" id="type-shuffle">ערבוב</button><button type="button" class="lnk-ui" id="type-reset">איפוס</button></div>
+      <div class="row"><button type="button" class="btn solid" id="type-shuffle" lang="he" dir="rtl">ערבוב</button><button type="button" class="btn" id="type-reset" lang="he" dir="rtl">איפוס</button></div>
     </article>
   </div>
 </section>
 
-<section id="contact" class="zone" data-room="contact" aria-labelledby="h-contact">
-  <div class="strip">
+<!-- 05 · THE EXIT -->
+<section id="contact" class="room" data-room="contact" aria-labelledby="h-contact">
+  <div class="room-head">
     <p class="tech">N° 004 · THE EXIT</p>
-    <p class="strip-he" lang="he" dir="rtl">ספרו לנו מה העסק צריך, ונחזור אליכם.</p>
+    <h2 id="h-contact" class="big fit"><span class="ln">YOUR <span class="hl">BUSINESS</span></span> <span class="ln">IS NEXT.</span></h2>
   </div>
-  <div class="board board--exit">
-    <!-- G · exit headline -->
-    <div class="cell cell--g">
-      <h2 id="h-contact" class="big fit" data-rows="8"><span class="ln">YOUR</span> <span class="ln"><span class="hl">BUSINESS</span></span> <span class="ln">IS NEXT.</span></h2>
+
+  <div class="meet split">
+    <p class="tech split-l">ABOUT</p>
+    <div class="about-txt split-r">
+      <h3 class="he-h" lang="he" dir="rtl">מאחורי הסטודיו</h3>
+      <p class="he" lang="he" dir="rtl">MAZE הוא סטודיו עצמאי לעיצוב גרפי ומיתוג, שעובד עם עסקים, יזמים ומותגים. כל פרויקט מתחיל בחשיבה ובקונספט, וממשיך לטיפוגרפיה, לזהות ולכל היישומים שהעסק צריך.</p>
+      <a class="ig-profile" href="https://instagram.com/bymazedesign" target="_blank" rel="noopener" aria-label="MAZE on Instagram, @bymazedesign (opens Instagram)">
+        <span class="ig-avatar"><img id="ig-avatar" src="assets/instagram/profile.webp" alt="" width="96" height="96"></span>
+        <span class="ig-name">@bymazedesign ↗</span>
+      </a>
     </div>
-    <!-- H · services -->
-    <div class="cell cell--h">
-      <p class="tech">SERVICES</p>
-      <div class="cell-b">
-        <h3 class="he-h" lang="he" dir="rtl">מה העסק שלכם צריך?</h3>
-        <ol class="svc" lang="he" dir="rtl" aria-label="בחירת שירות">
-          <li><button type="button" data-svc="מיתוג וזהות חזותית" aria-pressed="false"><i>01</i>מיתוג וזהות חזותית</button></li>
-          <li><button type="button" data-svc="תוכן לרשתות חברתיות" aria-pressed="false"><i>02</i>תוכן לרשתות חברתיות</button></li>
-          <li><button type="button" data-svc="עמודי נחיתה ואתרים" aria-pressed="false"><i>03</i>עמודי נחיתה ואתרים</button></li>
-          <li><button type="button" data-svc="כרטיס ביקור דיגיטלי" aria-pressed="false"><i>04</i>כרטיס ביקור דיגיטלי</button></li>
-          <li><button type="button" data-svc="עיצוב לדפוס" aria-pressed="false"><i>05</i>עיצוב לדפוס</button></li>
-          <li><button type="button" data-svc="ייעוץ: עוד לא בטוחים מה צריך" aria-pressed="false"><i>06</i>עוד לא בטוחים? ייעוץ</button></li>
-        </ol>
-      </div>
+    <!-- Portrait: when assets/about/portrait.webp (4:5, 900x1125) arrives, add it here:
+         <img class="portrait" src="assets/about/portrait.webp" alt="..." width="900" height="1125" loading="lazy">
+         and give .meet the class "has-portrait". Until then the section has no picture. -->
+  </div>
+
+
+  <div class="process split">
+    <p class="tech split-l">HOW IT WORKS</p>
+    <ol class="steps split-full" dir="rtl">
+      <li lang="he" dir="rtl"><i>01</i><b>היכרות</b><span>שיחה קצרה על העסק, הקהל והצורך.</span></li>
+      <li lang="he" dir="rtl"><i>02</i><b>קונספט</b><span>כיוון עיצובי ברור, עם ההיגיון שמאחוריו.</span></li>
+      <li lang="he" dir="rtl"><i>03</i><b>עיצוב ודיוק</b><span>פיתוח, תיקונים והתאמה לכל היישומים.</span></li>
+      <li lang="he" dir="rtl"><i>04</i><b>מסירה</b><span>קבצים מסודרים, מוכנים לשימוש.</span></li>
+    </ol>
+  </div>
+
+  <div class="c-grid split">
+    <p class="tech split-l c-lbl">SERVICES</p>
+    <div class="c-svc split-r">
+      <h3 class="he-h" lang="he" dir="rtl">מה העסק שלכם צריך?</h3>
+      <ol class="svc" lang="he" dir="rtl" aria-label="בחירת שירות">
+        <li><button type="button" data-svc="מיתוג וזהות חזותית" aria-pressed="false"><i>01</i>מיתוג וזהות חזותית</button></li>
+        <li><button type="button" data-svc="תוכן לרשתות חברתיות" aria-pressed="false"><i>02</i>תוכן לרשתות חברתיות</button></li>
+        <li><button type="button" data-svc="עמודי נחיתה ואתרים" aria-pressed="false"><i>03</i>עמודי נחיתה ואתרים</button></li>
+        <li><button type="button" data-svc="כרטיס ביקור דיגיטלי" aria-pressed="false"><i>04</i>כרטיס ביקור דיגיטלי</button></li>
+        <li><button type="button" data-svc="עיצוב לדפוס" aria-pressed="false"><i>05</i>עיצוב לדפוס</button></li>
+        <li><button type="button" data-svc="ייעוץ: עוד לא בטוחים מה צריך" aria-pressed="false"><i>06</i>עוד לא בטוחים? ייעוץ</button></li>
+      </ol>
     </div>
-    <!-- I · form -->
-    <div class="cell cell--i">
-      <p class="tech">CONTACT</p>
-      <form id="cform" class="cform cell-b" lang="he" dir="rtl" novalidate>
-        <h3 class="he-h c-form-h">שלחו הודעה</h3>
-        <label>שם<input name="name" autocomplete="name" required></label>
-        <label>טלפון או מייל<input name="contact" inputmode="email" autocomplete="off" required></label>
-        <label>ספרו בקצרה על הפרויקט<textarea name="msg" rows="3" required placeholder="אפשר לבחור שירות מהרשימה, או פשוט לכתוב."></textarea></label>
-        <button type="submit" class="btn solid" id="send">שליחה</button>
-        <p id="form-note" class="form-note" role="status"></p>
-        <p class="svc-rel" id="svc-rel"></p>
-        <p class="form-direct">או כתבו ישירות: <a href="mailto:mazebyme@gmail.com" dir="ltr">mazebyme@gmail.com</a></p>
-      </form>
-    </div>
+    <form id="cform" class="cform" lang="he" dir="rtl" novalidate>
+      <h3 class="he-h c-form-h">שלחו הודעה</h3>
+      <label>שם<input name="name" autocomplete="name" required></label>
+      <label>טלפון או מייל<input name="contact" inputmode="email" autocomplete="off" required></label>
+      <label>ספרו בקצרה על הפרויקט<textarea name="msg" rows="5" required></textarea></label>
+      <button type="submit" class="btn solid" id="send">שליחה</button>
+      <p id="form-note" class="form-note" role="status">אפשר לבחור שירות מהרשימה, או פשוט לכתוב.</p>
+      <p class="svc-rel" id="svc-rel"></p>
+      <p class="form-direct">או כתבו ישירות: <a href="mailto:mazebyme@gmail.com">mazebyme@gmail.com</a></p>
+    </form>
   </div>
 </section>
 </main>
 
-<!-- Mini-map: removed in THE BOARD (two boards and the top navigation are enough). Kept here for reference.
 <nav class="minimap" aria-label="Where you are">
   <a href="#gate" data-map="gate"><span class="mm-l">GATE</span></a>
   <a href="#archive" data-map="archive"><span class="mm-l">ARCHIVE</span></a>
   <a href="#lab" data-map="lab"><span class="mm-l">LAB</span></a>
   <a href="#contact" data-map="contact"><span class="mm-l">EXIT</span></a>
-</nav> -->
+</nav>
 
 <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
 
-<footer class="page foot-wrap">
-  <div class="strip foot">
-    <p class="tech">MAZE © 2026</p>
-    <nav aria-label="Contact and legal">
-      <a href="mailto:mazebyme@gmail.com" dir="ltr">mazebyme@gmail.com</a>
-      <a href="https://instagram.com/bymazedesign" rel="noopener" dir="ltr">Instagram</a>
-      <a href="#" id="f-wa" hidden dir="ltr">WhatsApp</a>
-      <a href="privacy.html" lang="he" dir="rtl">מדיניות פרטיות</a>
-      <a href="accessibility.html" lang="he" dir="rtl">הצהרת נגישות</a>
-    </nav>
-  </div>
+<footer class="foot">
+  <img src="assets/logo/maze-sand.svg" alt="MAZE" width="96" height="20">
+  <nav aria-label="Contact and legal">
+    <a href="mailto:mazebyme@gmail.com">mazebyme@gmail.com</a>
+    <a href="https://instagram.com/bymazedesign" rel="noopener">Instagram</a>
+    <a href="#" id="f-wa" hidden>WhatsApp</a>
+    <a href="privacy.html" lang="he">מדיניות פרטיות</a>
+    <a href="accessibility.html" lang="he">הצהרת נגישות</a>
+  </nav>
+  <p class="tech">© 2026 MAZE</p>
 </footer>
 </body>
 </html>

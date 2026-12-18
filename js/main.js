@@ -28,26 +28,18 @@
     SECTIONS.forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 
-  // ---------- Giant headlines: fit the cell ----------
-  // Headlines with class "fit" keep their lines and grow as large as the cell allows (max 144px):
-  // by width, and by height when the headline says how many board rows it may use (data-rows, data-reserve).
-  function px(v) { return parseFloat(v) || 0; }
+  // ---------- Headlines: always exactly two lines ----------
+  // Headlines with class "fit" always keep their two lines, as large as fits (max 144px).
+  // Re-measured whenever a line changes width (fonts loading, motion wrappers, resizing).
   function fitHeadline() {
     $$('.big.fit').forEach(function (fit) {
-      var par = fit.parentNode, cs = getComputedStyle(par);
-      var box = par.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
+      var box = fit.parentNode.clientWidth;
       var w = Math.max.apply(null, $$('.ln', fit).map(function (l) { return l.offsetWidth; }));
       if (!box || !w) return;
       var cur = parseFloat(getComputedStyle(fit).fontSize);
       var size = Math.min(144, Math.floor(cur * box / w * 0.98));
-      var rows = +fit.dataset.rows;
-      if (rows && innerWidth >= 1000) {
-        var root = getComputedStyle(document.documentElement), row = px(root.getPropertyValue('--row')), gap = px(root.getPropertyValue('--gap')), pad = px(root.getPropertyValue('--cpad'));
-        var lines = $$('.ln', fit).length, avail = rows * row + (rows - 1) * gap - 2 * pad - (+fit.dataset.reserve || 0);
-        size = Math.min(size, Math.floor(avail / (lines * 0.92)));
-      }
       // shrink when a line overflows, grow only by 2px or more (prevents flip-flopping)
-      if ((w > box && size < cur) || size - cur >= 2 || size < cur) fit.style.fontSize = size + 'px';
+      if ((w > box && size < cur) || size - cur >= 2) fit.style.fontSize = size + 'px';
     });
   }
   if ('ResizeObserver' in window) {
