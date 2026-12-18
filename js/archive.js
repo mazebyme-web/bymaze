@@ -77,7 +77,7 @@
 
   // ---- case file
   // A section is either the old pair ['Title', 'text'] or
-  // { h, text, layout: 'full' | 'row' | 'panel' | 'screens', bg, images: [{ src, alt, bg, narrow, width }] }
+  // { h, text, layout: 'full' | 'row' | 'panel' | 'screens', bg, caption, images: [{ src, alt, bg, narrow, width }] }
   var isHe = function (t) { return /[\u0590-\u05FF]/.test(t || ''); };
   function sectionImages(s) {
     var list = s.images || [], layout = s.layout || 'full';
@@ -156,6 +156,7 @@
       if (s.text) sec.appendChild(he('p', 'he cs-txt', s.text));
       (s.images || []).forEach(function (im) { if (im.src) used[im.src] = true; });
       var pics = sectionImages(s); if (pics) { pics.classList.add('cs-media'); sec.appendChild(pics); }
+      if (s.caption) sec.appendChild(he('p', 'cs-cap', s.caption));
       body.appendChild(sec);
     });
     var rest = (p.images || []).filter(function (im) { return !used[im.src]; });

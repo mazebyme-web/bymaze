@@ -222,6 +222,8 @@ img,svg{max-width:100%}
   .cs-scr img{width:100%;max-height:none}
   .cs-screens:has(.cs-scr:only-child){justify-content:center}
 }
+.cs-cap{margin:-.75rem 0 0 auto;font:600 .78rem/1.5 var(--font);letter-spacing:.02em;color:var(--sand);text-align:right}
+@media(min-width:900px){.cs-cap{grid-column:1/-1;justify-self:end}}
 /* closing block */
 .cs-end{margin-top:clamp(4rem,9vw,7rem);padding-top:1.5rem;border-top:1px solid var(--umber);display:flex;flex-direction:column;gap:1.5rem}
 .cs-end-h{margin:0}
