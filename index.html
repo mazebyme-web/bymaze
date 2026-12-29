@@ -34,6 +34,7 @@
 <script src="js/archive.js" defer></script>
 <script src="js/lab.js" defer></script>
 <script src="js/respond.js" defer></script>
+<script src="js/quiz.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"MAZE","description":"Independent graphic design and branding studio","email":"mazebyme@gmail.com","areaServed":"IL","sameAs":["https://instagram.com/bymazedesign"]}
@@ -71,6 +72,7 @@
   <div class="row">
     <a class="btn solid" href="#archive" lang="he" dir="rtl">לעבודות</a>
     <a class="btn" href="#cform" lang="he" dir="rtl">בואו נדבר</a>
+    <a class="btn ghost" href="#quiz" lang="he" dir="rtl">לא בטוחים מה צריך?</a>
   </div>
   <p class="hint he-line" lang="he" dir="rtl">העבירו את העכבר על הכותרת, או געו בה, וגלו מה הסטודיו עושה.</p>
 </section>
@@ -165,6 +167,9 @@
     <p class="tech split-l c-lbl">SERVICES</p>
     <div class="c-svc split-r">
       <h3 class="he-h" lang="he" dir="rtl">מה העסק שלכם צריך?</h3>
+      <div class="quiz" id="quiz" lang="he" dir="rtl" aria-live="polite"></div>
+      <details class="svc-all" lang="he" dir="rtl">
+      <summary>כבר יודעים מה צריך? בחרו ישירות</summary>
       <ol class="svc" lang="he" dir="rtl" aria-label="בחירת שירות">
         <li><button type="button" data-svc="מיתוג וזהות חזותית" aria-pressed="false"><i>01</i>מיתוג וזהות חזותית</button></li>
         <li><button type="button" data-svc="תוכן לרשתות חברתיות" aria-pressed="false"><i>02</i>תוכן לרשתות חברתיות</button></li>
@@ -173,6 +178,7 @@
         <li><button type="button" data-svc="עיצוב לדפוס" aria-pressed="false"><i>05</i>עיצוב לדפוס</button></li>
         <li><button type="button" data-svc="ייעוץ: עוד לא בטוחים מה צריך" aria-pressed="false"><i>06</i>עוד לא בטוחים? ייעוץ</button></li>
       </ol>
+      </details>
     </div>
     <form id="cform" class="cform" lang="he" dir="rtl" novalidate>
       <h3 class="he-h c-form-h">שלחו הודעה</h3>
