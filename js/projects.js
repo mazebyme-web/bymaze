@@ -91,6 +91,7 @@ window.MAZE_PROJECTS = [
   {
     id: 'rafi', n: '02', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
     title: 'Rafi · Brand & app',
+    page: 'work/rafi/', // full case page; the archive opens it instead of the case file
     label: 'Own product · Naming · Character · Web app',
     desc: 'מוצר עצמאי של הסטודיו: שם, דמות, שפה עיצובית ואפליקציה חיה לקהילה שמצביעה על מצבים מדייטים ומזוגיות.',
     lead: 'ראפי היא אפליקציה קהילתית ואנונימית שבה מספרים מצב מדייט, מזוגיות או מהחיים, והקהילה מצביעה: דגל אדום, תלוי בהקשר או דגל ירוק. מוצר עצמאי שיזמתי והובלתי, מהשם ועד אפליקציה חיה.',

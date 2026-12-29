@@ -249,6 +249,7 @@
     if (m) {
       var id = decodeURIComponent(m[1]);
       var p = P.filter(function (x) { return x.id === id && !x.soon; })[0];
+      if (p && p.page) { location.replace(p.page); return; } // projects with their own page (e.g. Rafi)
       if (p) { open(p); return; }
       history.replaceState(null, '', '#archive');
     }
