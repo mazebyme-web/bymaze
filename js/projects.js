@@ -46,6 +46,7 @@ window.MAZE_PROJECTS = [
   {
     id: 'law-firm', n: '01', type: 'A', size: 'L', cats: ['branding', 'digital'], services: [1, 2, 3, 4],
     title: 'Law firm · Full identity',
+    page: 'work/law-firm/', // full case page; the archive opens it instead of the case file
     label: 'Branding · Photography · Social · Website',
     desc: 'מיתוג מלא לעורכת דין: לוגו, שפה גרפית, יום צילום, סושיאל, כרטיס ביקור דיגיטלי ודף נחיתה.',
     lead: 'מיתוג מלא לעורכת דין, מהגדרת הערכים ועד דף הנחיתה, בשלושה שבועות.',
