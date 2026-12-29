@@ -151,7 +151,7 @@ window.MAZE_PROJECTS = [
   },
   {
     id: 'law-banner', n: '03', type: 'B', size: 'S', cats: ['digital'], services: [],
-    title: 'G’an Law · Banner set',
+    title: 'Traffic law office · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
     lead: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה, בשני פורמטים: דסקטופ ומובייל.',
@@ -177,7 +177,7 @@ window.MAZE_PROJECTS = [
     images: [],
     deliverables: ['Desktop banner 1000×300', 'Mobile banner 320×200', '2 frames each', 'Photo adjustments'],
     client: 'אברהם ג׳אן',
-    notes: ['Client approved showing the banner', 'Confirm the English spelling of the office name']
+    notes: ['Client approved showing the banner']
   }
 ];
 
