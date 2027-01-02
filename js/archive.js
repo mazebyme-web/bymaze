@@ -65,22 +65,57 @@
     b.appendChild(v); b.appendChild(t); li.appendChild(b);
     return li;
   }
-  // small one-deliverable jobs (single: true) go in the SINGLES row
+  // SINGLES list row: number, short title, label, small thumb (phones); hovering it fills the stage
+  function shortTitle(t) { var k = t.lastIndexOf(' · '); return k > -1 ? t.slice(k + 3) : t; }
+  function preview(p) { return p.preview || (p.lightbox || [])[0] || p.cover; }
+  function single(p) {
+    var li = el('li', 'tile sgl-row'); li.dataset.cats = p.cats.join(' ');
+    var b = el('button'); b.type = 'button'; b.dataset.id = p.id; b.setAttribute('aria-label', 'פתיחת עבודה ' + p.n + ': ' + p.title);
+    b.appendChild(el('span', 'sgl-n', p.n));
+    var t = el('span', 'sgl-t'); t.appendChild(el('strong', 'sgl-ttl', shortTitle(p.title))); t.appendChild(el('small', 'tech', p.label.toUpperCase()));
+    b.appendChild(t);
+    if (p.cover) { var th = img(p.cover.src, ''); th.className = 'sgl-thumb'; b.appendChild(th); }
+    b.appendChild(el('span', 'sgl-go', '→'));
+    li.appendChild(b); return li;
+  }
+  // small one-deliverable jobs (single: true) go in the SINGLES list
   var singles = $('#singles') || grid;
   if (singles !== grid) grid.classList.add('rows');
   var ri = 0;
   P.forEach(function (p) {
-    if (p.single) singles.appendChild(tile(p));
+    if (p.single) singles.appendChild(singles.classList.contains('sgl-list') ? single(p) : tile(p));
     else grid.appendChild(singles !== grid && !p.soon ? row(p, ri++) : tile(p));
   });
 
-  // closing tile: an invitation to start a project (ends the SINGLES row, leads to the form)
+  // closing tile: an invitation to start a project (ends the SINGLES list, leads to the form)
+  if (singles.classList.contains('sgl-list')) {
+    var cr = el('li', 'sgl-row sgl-cta'), cl = el('a'); cl.href = '#cform';
+    cl.appendChild(el('span', 'sgl-n', '+')); cl.appendChild(el('strong', 'sgl-ttl', 'Your job?')); cl.appendChild(he('span', 'sgl-ask', 'בואו נדבר ←'));
+    cr.appendChild(cl); singles.appendChild(cr);
+    // the stage: shows the single under the pointer or keyboard focus; a click opens it
+    var stage = $('#sgl-stage'), sImg = $('img', stage), cur = null;
+    var S1 = P.filter(function (x) { return x.single && !x.soon; });
+    function show(p) {
+      if (!p || p === cur) return; cur = p;
+      var v = preview(p); if (!v) return;
+      sImg.src = v.src; stage.classList.toggle('tall', !!(v.w && v.h && v.w < v.h));
+      $$('#singles .sgl-row').forEach(function (r) { var bb = $('button', r); r.classList.toggle('on', !!bb && bb.dataset.id === p.id); });
+    }
+    $$('#singles button[data-id]').forEach(function (bb) {
+      var p = S1.filter(function (x) { return x.id === bb.dataset.id; })[0];
+      bb.addEventListener('mouseenter', function () { show(p); });
+      bb.addEventListener('focus', function () { show(p); });
+    });
+    stage.addEventListener('click', function () { if (cur) location.hash = '#project-' + encodeURIComponent(cur.id); });
+    show(S1[0]);
+  } else {
   var cta = el('li', 'tile tD cta'); cta.dataset.cats = 'branding digital print';
   var ca = el('a', 'cta-box'); ca.href = '#cform';
   ca.appendChild(el('span', 'tech', 'YOUR PROJECT'));
   ca.appendChild(el('strong', 'cta-ttl', 'Let’s make yours.'));
   ca.appendChild(he('span', 'cta-he', 'הפרויקט הבא יכול להיות שלכם ←'));
   cta.appendChild(ca); singles.appendChild(cta);
+  }
   // SINGLES row on desktop: the heading cell, the singles and the invitation share one row of 12 columns
   // heading 3 columns, invitation 3, the singles share the 6 between them (one single: 6, more: 3 each)
   var nS = $$('#singles > .tile:not(.cta)').length;
