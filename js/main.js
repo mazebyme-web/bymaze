@@ -16,7 +16,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- One page: highlight where the visitor is ----------
-  var SECTIONS = ['gate', 'archive', 'lab', 'contact'];
+  var SECTIONS = ['gate', 'archive', 'lab', 'about', 'contact'];
   function mark(id) {
     $$('[data-nav]').forEach(function (a) { if (a.dataset.nav === id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     $$('[data-map]').forEach(function (a) { if (a.dataset.map === id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });

@@ -11,6 +11,7 @@
 
   function draw() {
     var txt = word.value.trim() || 'MAZE';
+    stage.dir = /[\u0590-\u05FF]/.test(txt) ? 'rtl' : 'ltr'; // Hebrew words read right to left
     stage.textContent = '';
     Array.from(txt).forEach(function (ch) {
       var sp = document.createElement('span');
@@ -40,4 +41,121 @@
   $('#type-reset').addEventListener('click', reset);
   draw();
 
+})();
+
+/* ---------- 02 · THE MAZE RUN (mockup) ----------
+   Open as many doors as you can before the clock runs out. Each door adds time, each maze is bigger.
+   Start top-right, exit bottom-left, like the maze behind the site. */
+(function () {
+  'use strict';
+  var cv = document.getElementById('run-cv'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var $ = function (id) { return document.getElementById(id); };
+  var elDoor = $('run-door'), elTime = $('run-time'), elBest = $('run-best'), ov = $('run-ov'), ovH = $('run-ov-h'), ovP = $('run-ov-p'), btn = $('run-go'), pop = $('run-pop');
+  var C = { bg: '#22262A', wall: '#BAAD99', path: 'rgba(181,93,47,.35)', me: '#B55D2F', door: '#F2EDE3' };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var best = 0; try { best = +localStorage.getItem('maze-run-best') || 0; } catch (e) {}
+  elBest.textContent = best;
+
+  var st = null, raf = 0, last = 0;
+
+  function gen(n) { // recursive backtracker; N=1 E=2 S=4 W=8
+    var g = new Uint8Array(n * n), seen = new Uint8Array(n * n), stack = [n - 1]; seen[n - 1] = 1;
+    var D = [[0, -1, 1, 4], [1, 0, 2, 8], [0, 1, 4, 1], [-1, 0, 8, 2]];
+    while (stack.length) {
+      var c = stack[stack.length - 1], x = c % n, y = (c / n) | 0, opts = [];
+      for (var i = 0; i < 4; i++) { var nx = x + D[i][0], ny = y + D[i][1]; if (nx >= 0 && ny >= 0 && nx < n && ny < n && !seen[ny * n + nx]) opts.push(i); }
+      if (!opts.length) { stack.pop(); continue; }
+      var d = D[opts[(Math.random() * opts.length) | 0]], nc = (y + d[1]) * n + x + d[0];
+      g[c] |= d[2]; g[nc] |= d[3]; seen[nc] = 1; stack.push(nc);
+    }
+    return g;
+  }
+  function level(k) {
+    var n = Math.min(6 + k * 2, 30);
+    st.n = n; st.g = gen(n); st.x = n - 1; st.y = 0; st.px = st.x; st.py = st.y; st.trail = [[st.x, st.y]]; st.t0 = st.clock;
+  }
+  function start() {
+    st = { door: 0, clock: 0, time: 15, flash: 0, shake: 0 };
+    level(0); ov.hidden = true; cv.focus(); last = performance.now();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function over() {
+    st.dead = true; cancelAnimationFrame(raf); draw();
+    var nb = st.door > best; if (nb) { best = st.door; try { localStorage.setItem('maze-run-best', best); } catch (e) {} elBest.textContent = best; }
+    ovH.textContent = st.door === 0 ? 'הזמן נגמר.' : st.door === 1 ? 'פתחת דלת אחת.' : 'פתחת ' + st.door + ' דלתות.';
+    ovP.textContent = st.door === 0 ? 'הדלת בפינה השמאלית התחתונה. עוד ניסיון?' : nb ? 'שיא חדש. עוד סיבוב?' : 'השיא שלך: ' + best + '. עוד אחת?';
+    btn.textContent = 'עוד סיבוב'; ov.hidden = false; btn.focus();
+  }
+  function say(txt) { pop.textContent = txt; pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
+  function move(dx, dy) {
+    if (!st || st.dead) return;
+    var n = st.n, c = st.y * n + st.x, bit = dx === 1 ? 2 : dx === -1 ? 8 : dy === 1 ? 4 : 1;
+    if (!(st.g[c] & bit)) { st.shake = 4; return; }
+    st.x += dx; st.y += dy; st.trail.push([st.x, st.y]);
+    if (st.x === 0 && st.y === n - 1) { // the door
+      var took = st.clock - st.t0, bonus = Math.round(n * 1.1) + (st.door >= 1 ? 5 : 0); // time grows with the maze; +5 from the third maze on
+      if (took < n * 0.55) { bonus += 3; say('+' + bonus + ' · מהיר!'); } else say('+' + bonus + ' שניות');
+      st.time += bonus; st.door++; st.flash = 1; elDoor.textContent = String(st.door).padStart(2, '0');
+      level(st.door);
+    }
+  }
+  function loop(ts) {
+    var dt = Math.min(.05, (ts - last) / 1000); last = ts;
+    st.clock += dt; st.time -= dt;
+    var k = reduce ? 1 : 1 - Math.pow(.0001, dt);
+    st.px += (st.x - st.px) * k; st.py += (st.y - st.py) * k;
+    st.flash = Math.max(0, st.flash - dt * 2.5); st.shake = Math.max(0, st.shake - dt * 30);
+    elTime.textContent = Math.max(0, st.time).toFixed(1);
+    elTime.classList.toggle('low', st.time < 5);
+    if (st.time <= 0) { st.time = 0; elTime.textContent = '0.0'; over(); return; }
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  function size() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.width * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    st ? draw() : idle();
+  }
+  function draw() {
+    var W = cv.getBoundingClientRect().width, n = st.n, pad = 14, cs = (W - pad * 2) / n;
+    ctx.save(); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, W);
+    if (st.shake && !reduce) ctx.translate((Math.random() - .5) * st.shake, (Math.random() - .5) * st.shake);
+    ctx.translate(pad, pad);
+    // trail
+    ctx.strokeStyle = C.path; ctx.lineWidth = Math.max(2, cs * .32); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+    st.trail.forEach(function (p, i) { var X = (p[0] + .5) * cs, Y = (p[1] + .5) * cs; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke();
+    // door
+    ctx.fillStyle = C.door; var dw = cs * .5; ctx.fillRect(cs * .25, (n - 1) * cs + cs * .18, dw, cs * .64);
+    ctx.fillStyle = C.bg; ctx.fillRect(cs * .25 + dw * .62, (n - 1) * cs + cs * .5, Math.max(1.5, cs * .07), Math.max(1.5, cs * .07));
+    // walls
+    ctx.strokeStyle = C.wall; ctx.lineWidth = Math.max(1.5, Math.min(3, cs * .09)); ctx.lineCap = 'square'; ctx.beginPath();
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var v = st.g[y * n + x], X = x * cs, Y = y * cs;
+      if (!(v & 1)) { ctx.moveTo(X, Y); ctx.lineTo(X + cs, Y); }
+      if (!(v & 8)) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + cs); }
+      if (x === n - 1 && !(v & 2)) { ctx.moveTo(X + cs, Y); ctx.lineTo(X + cs, Y + cs); }
+      if (y === n - 1 && !(v & 4)) { ctx.moveTo(X, Y + cs); ctx.lineTo(X + cs, Y + cs); }
+    }
+    ctx.stroke();
+    // me
+    var m = cs * .26; ctx.fillStyle = C.me; ctx.fillRect((st.px + .5) * cs - m, (st.py + .5) * cs - m, m * 2, m * 2);
+    ctx.restore();
+    if (st.flash) { ctx.fillStyle = 'rgba(242,237,227,' + (st.flash * .35) + ')'; ctx.fillRect(0, 0, W, W); }
+  }
+  function idle() { st = { n: 8, g: gen(8), x: 7, y: 0, px: 7, py: 0, trail: [[7, 0]], dead: true }; draw(); st = null; }
+
+  var KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+  cv.addEventListener('keydown', function (e) {
+    var k = KEYS[e.key] || KEYS[e.key.toLowerCase()];
+    if (k && st && !st.dead) { e.preventDefault(); move(k[0], k[1]); }
+  });
+  var sx = 0, sy = 0;
+  cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; cv.focus(); });
+  cv.addEventListener('pointerup', function (e) {
+    var dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    Math.abs(dx) > Math.abs(dy) ? move(dx > 0 ? 1 : -1, 0) : move(0, dy > 0 ? 1 : -1);
+  });
+  btn.addEventListener('click', start);
+  addEventListener('resize', size);
+  size();
 })();

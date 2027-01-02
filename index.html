@@ -48,6 +48,7 @@
   <nav aria-label="Main" lang="he" dir="rtl">
     <a href="#archive" data-nav="archive">עבודות</a>
     <a href="#lab" data-nav="lab">מעבדה</a>
+    <a href="#about" data-nav="about">מי אני</a>
     <a href="#contact" data-nav="contact">צרו קשר</a>
   </nav>
 </header>
@@ -109,7 +110,7 @@
   <div class="room-head">
     <p class="tech">N° 003 · THE LAB</p>
     <h2 id="h-lab" class="mid"><span class="hl">PLAY</span> WITH DESIGN.</h2>
-    <p class="he" lang="he" dir="rtl">ניסוי קצר בטיפוגרפיה. אפשר לשחק, להתחיל מחדש או פשוט להמשיך לגלול.</p>
+    <p class="he" lang="he" dir="rtl">שני ניסויים קצרים: טיפוגרפיה ומבוך. אפשר לשחק, להתחיל מחדש או פשוט להמשיך לגלול.</p>
   </div>
   <div class="lab-grid">
     <article class="exp" aria-labelledby="h-type">
@@ -118,38 +119,61 @@
       <p class="he" lang="he" dir="rtl">כתבו מילה ושחקו במשקל, בגודל ובריווח שלה.</p>
       <div class="type-stage" id="type-stage" aria-hidden="true"></div>
       <div class="ctrls">
-        <label lang="he" dir="rtl">מילה<input id="type-word" maxlength="12" value="MAZE" autocomplete="off" spellcheck="false"></label>
+        <label lang="he" dir="rtl">מילה<input id="type-word" maxlength="12" value="MAZE" autocomplete="off" spellcheck="false" dir="auto"></label>
         <label lang="he" dir="rtl">משקל<input type="range" id="type-w" min="0" max="3" step="1" value="3"></label>
         <label lang="he" dir="rtl">גודל<input type="range" id="type-s" min="40" max="160" value="120"></label>
         <label lang="he" dir="rtl">ריווח<input type="range" id="type-t" min="-10" max="40" value="-4"></label>
       </div>
       <div class="row"><button type="button" class="btn solid" id="type-shuffle" lang="he" dir="rtl">ערבוב</button><button type="button" class="btn" id="type-reset" lang="he" dir="rtl">איפוס</button></div>
     </article>
+    <article class="exp run" aria-labelledby="h-run">
+      <div class="run-side">
+        <p class="tech">EXPERIMENT 02</p>
+        <h3 id="h-run">THE MAZE RUN</h3>
+        <p class="he" lang="he" dir="rtl">כמה דלתות תספיקו לפתוח לפני שהזמן נגמר? כל דלת מוסיפה שניות, וכל מבוך גדול יותר.</p>
+        <dl class="run-stats">
+          <div><dt class="tech">DOOR</dt><dd id="run-door">00</dd></div>
+          <div><dt class="tech">TIME</dt><dd id="run-time">15.0</dd></div>
+          <div><dt class="tech">BEST</dt><dd id="run-best">0</dd></div>
+        </dl>
+        <p class="run-keys" lang="he" dir="rtl">חיצים או WASD במחשב, החלקה בטלפון.</p>
+      </div>
+      <div class="run-board">
+        <canvas id="run-cv" tabindex="0" aria-label="משחק מבוך: הזיזו את הריבוע הכתום אל הדלת בפינה השמאלית התחתונה"></canvas>
+        <span class="run-pop" id="run-pop" aria-live="polite" dir="rtl"></span>
+        <div class="run-ov" id="run-ov" lang="he" dir="rtl">
+          <p class="run-ov-h" id="run-ov-h" dir="ltr">GOOD DESIGN OPENS DOORS.</p>
+          <p class="run-ov-p" id="run-ov-p">מתחילים מהפינה הימנית העליונה. הדלת מחכה בשמאלית התחתונה.</p>
+          <button type="button" class="btn solid" id="run-go">להתחיל</button>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
+<!-- 04 · BEHIND THE MAZE -->
+<section id="about" class="room" data-room="about" aria-labelledby="h-about">
+  <div class="room-head">
+    <p class="tech">N° 004 · BEHIND THE MAZE</p>
+    <h2 id="h-about" class="mid">THE <span class="hl">MAKER.</span></h2>
+  </div>
+  <figure class="maker v1">
+    <img class="p1" src="assets/about/maze-tedese.webp" alt="מזל טדסה, המעצבת שמאחורי MAZE, יושבת על שרפרף עץ מול קיר בטון" width="1786" height="1334" loading="lazy">
+    <figcaption class="maker-txt" lang="he" dir="rtl">
+      <h3 class="mk-h">מזל טדסה</h3>
+      <p class="mk-name">מעצבת גרפית · המייסדת של <span dir="ltr">MAZE</span></p>
+      <p class="mk-p">אני מגיעה מתקשורת חזותית, עם רקע ב־UX/UI, צילום ושיווק, ועובדת על מיתוג, דיגיטל ודפוס. כל פרויקט מתחיל אצלי בחשיבה ובקונספט, וממשיך לטיפוגרפיה, לזהות ולכל היישומים שהעסק צריך.</p>
+      <div class="mk-tools"><span class="mk-lbl">כלים</span><ul dir="ltr"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>After Effects</li><li>Figma</li></ul></div>
+      <a class="mk-ig" href="https://instagram.com/bymazedesign" target="_blank" rel="noopener"><span class="ig-avatar"><img src="assets/instagram/profile.webp" alt="" width="96" height="96"></span><span dir="ltr">@bymazedesign ↗</span></a>
+    </figcaption>
+  </figure>
+</section>
 <!-- 05 · THE EXIT -->
 <section id="contact" class="room" data-room="contact" aria-labelledby="h-contact">
   <div class="room-head">
-    <p class="tech">N° 004 · THE EXIT</p>
+    <p class="tech">N° 005 · THE EXIT</p>
     <h2 id="h-contact" class="big fit"><span class="ln">YOUR <span class="hl">BUSINESS</span></span> <span class="ln">IS NEXT.</span></h2>
   </div>
-
-  <div class="meet split">
-    <p class="tech split-l">ABOUT</p>
-    <div class="about-txt split-r">
-      <h3 class="he-h" lang="he" dir="rtl">מאחורי הסטודיו</h3>
-      <p class="he" lang="he" dir="rtl">MAZE הוא סטודיו עצמאי לעיצוב גרפי ומיתוג, שעובד עם עסקים, יזמים ומותגים. כל פרויקט מתחיל בחשיבה ובקונספט, וממשיך לטיפוגרפיה, לזהות ולכל היישומים שהעסק צריך.</p>
-      <a class="ig-profile" href="https://instagram.com/bymazedesign" target="_blank" rel="noopener" aria-label="MAZE on Instagram, @bymazedesign (opens Instagram)">
-        <span class="ig-avatar"><img id="ig-avatar" src="assets/instagram/profile.webp" alt="" width="96" height="96"></span>
-        <span class="ig-name">@bymazedesign ↗</span>
-      </a>
-    </div>
-    <!-- Portrait: when assets/about/portrait.webp (4:5, 900x1125) arrives, add it here:
-         <img class="portrait" src="assets/about/portrait.webp" alt="..." width="900" height="1125" loading="lazy">
-         and give .meet the class "has-portrait". Until then the section has no picture. -->
-  </div>
-
 
   <div class="process split">
     <p class="tech split-l">HOW IT WORKS</p>
@@ -192,6 +216,7 @@
   <a href="#gate" data-map="gate"><span class="mm-l">GATE</span></a>
   <a href="#archive" data-map="archive"><span class="mm-l">ARCHIVE</span></a>
   <a href="#lab" data-map="lab"><span class="mm-l">LAB</span></a>
+  <a href="#about" data-map="about"><span class="mm-l">MAKER</span></a>
   <a href="#contact" data-map="contact"><span class="mm-l">EXIT</span></a>
 </nav>
 

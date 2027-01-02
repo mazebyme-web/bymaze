@@ -478,3 +478,68 @@ main{display:flex;flex-direction:column;gap:clamp(2.5rem,7vw,5rem)}
 .fn-ghost{visibility:hidden}
 .fn-typed{position:absolute;inset:0}
 .svc-rel{margin:-.5rem 0 0;min-height:44px}
+
+/* ==== January update: alignment, gate gap, THE MAZE RUN, THE MAKER ==== */
+
+
+/* ---- alignment + gate gap ---- */
+/* one rule: English labels and headlines on the left edge, Hebrew text on the right edge */
+#gate > .he{margin-left:auto!important;margin-right:0;max-width:46rem!important}
+#gate .ix-out{direction:rtl;justify-content:flex-start}
+#gate .ix-out a{direction:ltr}
+#gate .row{direction:rtl;justify-content:flex-start}
+/* gap: the gate no longer stretches to a full screen, and the corridors between rooms are shorter */
+#gate{min-height:0;padding-bottom:3rem}
+main{gap:clamp(1.5rem,3vw,2.5rem)}
+/* ---- THE MAZE RUN ---- */
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.run-side{display:flex;flex-direction:column;gap:1rem}
+.run-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:.5rem 0 0;border-top:1px solid var(--umber);border-bottom:1px solid var(--umber)}
+.run-stats div{padding:1rem 0 1rem 1rem}
+.run-stats div+div{border-left:1px solid var(--umber)}
+.run-stats dd{margin:.35rem 0 0;font:900 clamp(2rem,4vw,3.25rem)/1 var(--font);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+#run-time.low{color:var(--accent-text)}
+.run-keys{margin:0 0 0 auto;color:var(--sand);font:var(--t-small-he);text-align:right}
+.run-board{position:relative}
+#run-cv{display:block;width:100%;aspect-ratio:1;background:#22262A;border:1px solid var(--umber);outline-offset:4px;touch-action:none;cursor:pointer}
+.run-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;background:rgba(34,38,42,.86);padding:2rem}
+.run-ov[hidden]{display:none}
+.run-ov-h{margin:0;font:900 clamp(1.6rem,3vw,2.6rem)/1.05 var(--font);color:var(--ink);letter-spacing:-.02em}
+.run-ov-p{margin:0;font:var(--t-body-he);color:var(--c-body);max-width:24rem}
+.run-pop{position:absolute;top:1rem;left:50%;transform:translate(-50%,0);font:900 1.4rem var(--font);color:var(--accent-text);opacity:0;pointer-events:none;white-space:nowrap}
+.run-pop.on{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+@media(max-width:860px){.run{grid-template-columns:1fr}}
+/* ---- THE MAKER ---- */
+.maker{position:relative;margin:0;overflow:hidden;background:#B9B4AA}
+.maker>img{display:block;width:100%;height:auto;aspect-ratio:1786/1334;object-fit:cover}
+.maker::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(236,232,225,.62) 0%,rgba(236,232,225,.38) 40%,rgba(236,232,225,0) 58%);pointer-events:none}
+.maker-txt{position:absolute;z-index:1;top:0;bottom:0;right:0;width:47%;padding:clamp(2rem,5vw,4.5rem) clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.1rem;color:#2B2F30;text-align:right}
+.mk-name{margin:-.4rem 0 .3rem;font:500 1.2rem/1.4 var(--font);color:#2B2F30}
+.mk-h{margin:0;font:900 clamp(2.4rem,4.2vw,3.75rem)/1.05 var(--font);letter-spacing:-.01em;color:#2B2F30}
+.mk-p{margin:0;font:400 1.1rem/1.7 var(--font);color:#2B2F30;max-width:32rem}
+.mk-links{display:flex;gap:1.25rem;align-items:center;margin-top:.5rem}
+.mk-ig{display:inline-flex;align-items:center;gap:.6rem;color:#2B2F30;text-decoration:none;font:600 .9rem var(--font)}
+.mk-ig .ig-avatar{width:2.5rem;height:2.5rem;border-radius:50%;overflow:hidden;border:2px solid #2B2F30}
+.mk-ig .ig-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-tools{display:flex;flex-direction:column;gap:.6rem;padding-top:1rem;border-top:1px solid rgba(43,47,48,.28)}
+.mk-lbl{font:700 .95rem/1.4 var(--font);color:#2B2F30}
+.mk-tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+.mk-tools li{font:600 .9rem/1 var(--font);padding:.55rem .8rem;border:1px solid rgba(43,47,48,.45);color:#2B2F30}
+.mk-ig{align-self:flex-start}
+
+/* THE MAKER · phone and tablet: the photo on top, the text under it */
+@media(max-width:860px){
+  .maker{background:#E9E5DE}
+  .maker::after{display:none}
+  .maker>img{aspect-ratio:4/3;object-position:22% 60%}
+  .maker-txt{position:static;width:auto;padding:1.75rem 1.25rem 2rem}
+}
+/* THE MAZE RUN · phone */
+@media(max-width:599px){
+  .run-stats dd{font-size:2rem}
+  .run-ov{padding:1.25rem}
+}
+
+/* archive · four projects: the invitation tile fills the row beside the banner */
+@media(min-width:960px){.tile.cta{grid-column:span 9}}

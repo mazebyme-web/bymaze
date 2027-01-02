@@ -141,6 +141,21 @@ window.MAZE_PROJECTS = [
     ]
   },
   {
+    id: 'pub', n: '03', type: 'A', size: 'M', cats: ['branding', 'print'], services: [1, 5],
+    title: 'Pub HaTachana · Brand identity',
+    page: 'work/pub/', // full case page; the archive opens it instead of the case file
+    label: 'Branding · Logo · Menu',
+    desc: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד: שלוש סקיצות, לוגו אחד, ותפריט שבנוי כמו מפת קווים.',
+    lead: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד שעבר לקונספט חדש.',
+    cover: { src: 'assets/projects/pub/00-cover.webp', alt: 'הלוגו של פאב התחנה ליד צילום מהפאב, שבו הלוגו תלוי על הקיר' },
+    facts: [],
+    sections: [],
+    images: [],
+    deliverables: ['3 logo sketches', 'Logo & color versions', 'Staff version', 'Color palette', 'Menu'],
+    client: 'פאב התחנה',
+    notes: ['The owner approved showing the project under its name', 'The menu was designed together with an AI tool']
+  },
+  {
     id: 'door-sticker', n: '02', type: 'B', cats: ['print'], hidden: true,
     title: 'Glass door sticker',
     label: 'Print · Door graphic',
@@ -150,7 +165,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '03', type: 'B', size: 'S', cats: ['digital'], services: [],
+    id: 'law-banner', n: '04', type: 'B', size: 'S', cats: ['digital'], services: [],
     title: 'Traffic law office · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',
