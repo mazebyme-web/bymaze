@@ -179,7 +179,7 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים', width: 'l' },
         { src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', width: 's' } ] }
     ],
-    cover: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
+    cover: { src: 'assets/projects/law-banner/tile-mobile-1.webp', alt: 'פריים ראשון של הבאנר, מובייל', fit: 'contain' },
     hero: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
     // SINGLES lightbox: the work itself, one view per format (the first one opens)
     lightbox: [
@@ -202,6 +202,24 @@ window.MAZE_PROJECTS = [
     deliverables: ['Desktop banner 1000×300', 'Mobile banner 320×200', '2 frames each', 'Photo adjustments'],
     client: 'אברהם ג׳אן',
     notes: ['Client approved showing the banner']
+  },
+
+  {
+    id: 'door-sticker', n: '05', type: 'B', size: 'S', single: true, cats: ['print'], services: [5],
+    title: 'Traffic law office · Door sticker',
+    label: 'Print · Glass sticker · On site',
+    desc: 'מדבקת זכוכית לדלת הסניף החדש של משרד עורכי הדין אברהם ג׳אן באשדוד.',
+    caption: 'מדבקת זכוכית לדלת הסניף החדש של משרד עורכי הדין אברהם ג׳אן באשדוד: הדמיה, קובץ לדפוס לפי מידות הדלת, והדבקה במקום.',
+    cover: { src: 'assets/projects/door-sticker/cover.webp', alt: 'דלת הזכוכית של הסניף באשדוד עם המדבקה: סניף אשדוד, אברהם ג׳אן, משרד עורכי דין' },
+    // SINGLES lightbox: the result on site first, then the door before, then the mock-up with print sizes
+    lightbox: [
+      { label: 'ON SITE', src: 'assets/projects/door-sticker/final.webp', alt: 'הדלת עם המדבקה אחרי ההדבקה: שמות עורכי הדין, טלפון ותחומי העיסוק', w: 1200, h: 1600 },
+      { label: 'BEFORE', src: 'assets/projects/door-sticker/before.webp', alt: 'דלת הזכוכית לפני המדבקה', w: 1200, h: 1600 },
+      { label: 'MOCK-UP · PRINT SIZES', src: 'assets/projects/door-sticker/mockup.webp', alt: 'קובץ המדבקה עם המידות לדפוס: 83.5 על 112.3 ס״מ, ולצידו הדמיה על הדלת', w: 2200, h: 1367 }
+    ],
+    deliverables: ['Glass door sticker 83.5×112.3 cm', 'Mock-up on the door', 'Print file', 'Installation on site'],
+    client: 'אברהם ג׳אן',
+    notes: ['Same client as the banner set. MAZE designed options, the client chose one, MAZE sent it to print and installed it herself.']
   }
 ];
 

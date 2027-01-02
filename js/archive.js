@@ -168,10 +168,16 @@
     cap.appendChild(el('strong', 'lb-ttl', p.title));
     if (p.caption || p.desc) cap.appendChild(he('p', 'lb-txt', p.caption || p.desc));
     foot.appendChild(cap);
-    function fit(v) { fig.style.setProperty('--ar', v.w && v.h ? v.w + '/' + v.h : 'auto'); fig.classList.toggle('narrow', !!(v.w && v.h && v.w / v.h < 2)); }
+    // each view keeps its proportions and fits the screen: wide banners by width, tall photos by height
+    function fit(v) {
+      var r = v.w && v.h ? v.w / v.h : 1.6;
+      fig.style.setProperty('--ar', v.w && v.h ? v.w + '/' + v.h : 'auto');
+      fig.style.setProperty('--r', r.toFixed(3));
+      fig.style.setProperty('--maxw', (v.w ? Math.min(v.w, 1100) : 1100) + 'px'); // never wider than the file itself, so it stays sharp
+    }
     fit(views[0]);
     if (views.length > 1) {
-      var sw = el('div', 'lb-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'פורמט');
+      var sw = el('div', 'lb-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'תצוגה');
       views.forEach(function (v, k) {
         var b = el('button', 'lb-fmt', v.label); b.type = 'button'; b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
         b.addEventListener('click', function () {
@@ -304,6 +310,9 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  // SINGLES window: a click on the dimmed page around it closes it
+  overlay.addEventListener('click', function (e) { if (e.target === overlay && overlay.classList.contains('lb') && !closing) leave(); });
 
   // close the case file and return to the archive without jumping
   function leave() {

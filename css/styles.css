@@ -589,30 +589,31 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
   #gate{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:0;row-gap:1rem;align-items:start}
   #gate>.tech-row,#gate>.reveal-wrap{grid-column:1/-1}
   #gate>.index-row{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--umber);padding-top:.6rem;align-self:stretch;align-items:flex-start}
-  #gate>.he{grid-column:2;grid-row:3;justify-self:stretch;width:auto!important;margin:0!important;max-width:none!important;text-align:right;text-wrap:balance;border-top:1px solid var(--umber);padding-top:.9rem;align-self:stretch}
-  #gate>.ix-out{grid-column:1;grid-row:4/6;margin:0;direction:ltr;justify-content:flex-start;align-self:start}
+  #gate>.he{grid-column:1/-1;grid-row:3;justify-self:stretch;width:auto!important;margin:0!important;max-width:none!important;text-align:right;text-wrap:balance;border-top:1px solid var(--umber);padding-top:.9rem;align-self:stretch}
+  #gate>.ix-out{grid-column:1;grid-row:4;margin:0;direction:ltr;justify-content:flex-start;align-self:start}
   #gate>.row{grid-column:2;grid-row:4;justify-self:end}
-  #gate>.hint{grid-column:2;grid-row:5;justify-self:end;margin:0;text-align:right}
+  #gate>.hint{grid-column:1/-1;grid-row:4;justify-self:end;margin:0;text-align:right}
 }
 
 /* the service note takes space only once a service is chosen (no empty band above the buttons) */
 #gate .ix-out:empty{min-height:0}
 @media(max-width:859px){#gate .ix-out:empty{display:none}}
 
-/* gate → archive: one tight step (was ~160px of empty space between the hint and N° 002) */
+/* gate → archive: a shorter jump (about 90px from the hint to N° 002) */
 #gate{padding-bottom:1rem}
 #archive{padding-top:2rem}
 
 /* SINGLES lightbox: the case overlay in a quiet gallery mode */
-.case.lb{background:#151718}
-.case.lb .case-in{max-width:none;min-height:100%;box-sizing:border-box;padding:calc(1rem + env(safe-area-inset-top,0px)) var(--pad) 2rem;gap:0}
+/* SINGLES: a window over the dimmed page, not a full screen */
+.case.lb{background:rgba(12,13,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3rem) var(--pad);cursor:zoom-out}
+.case.lb[hidden]{display:none}
+.case.lb .case-in{position:relative;cursor:auto;width:min(100%,1040px);max-width:none;max-height:100%;overflow:auto;margin:0;box-sizing:border-box;background:#151718;border:1px solid #3A3632;box-shadow:0 40px 120px rgba(0,0,0,.55);padding:1rem clamp(1rem,3vw,2rem) 1.5rem;gap:0}
 .case.lb #h-case{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.case.lb .close{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:var(--pad);left:auto;z-index:2}
-.case.lb .case-in>#case-body{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:1.5rem;min-height:calc(100svh - 3rem)}
+.case.lb .close{position:absolute;top:1rem;right:clamp(1rem,3vw,2rem);left:auto;z-index:2}
+.case.lb .case-in>#case-body{display:grid;grid-template-rows:auto auto auto;gap:1.25rem}
 .lb-count{margin:0;min-height:44px;display:flex;align-items:center;color:var(--sand)}
 .lb-stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:clamp(.5rem,2vw,1.5rem)}
-.lb-fig{margin:0;justify-self:center;width:min(100%,1100px);aspect-ratio:var(--ar,auto);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.lb-fig.narrow{width:min(100%,640px)}
+.lb-fig{margin:clamp(.5rem,2vw,1.5rem) 0;justify-self:center;width:min(100%,var(--maxw,1100px),calc((100svh - 26.5rem) * var(--r,1.6)));aspect-ratio:var(--ar,auto);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .lb-fig img{display:block;width:100%;height:100%;object-fit:contain}
 .lb-arrow{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .lb-arrow:hover{color:var(--sand)}
@@ -621,8 +622,15 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 .lb-cap{display:flex;flex-direction:column;gap:.4rem;min-width:0}
 .lb-ttl{font-weight:900;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.1;letter-spacing:-.01em}
 .lb-txt{margin:0;font:var(--t-small-he);color:var(--sand);text-align:left}
-.lb-sw{display:flex;gap:.25rem}
-.lb-fmt{font:var(--t-label);letter-spacing:.1em;color:var(--sand);background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 1rem;cursor:pointer}
+.lb-sw{display:flex;flex-wrap:wrap;gap:.25rem}
+.lb-fmt{white-space:nowrap;font:var(--t-label);letter-spacing:.1em;color:var(--sand);background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 1rem;cursor:pointer}
 .lb-fmt[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .lb-fmt:focus-visible,.lb-arrow:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media(max-width:599px){.lb-stage{grid-template-columns:36px minmax(0,1fr) 36px}.lb-arrow{width:36px}.lb-txt{text-align:right}}
+@media(max-width:599px){.lb-fmt{padding:0 .6rem}.lb-stage{grid-template-columns:36px minmax(0,1fr) 36px}.lb-arrow{width:36px}.lb-txt{text-align:right}}
+/* SINGLES on a phone: rows grow with the heading text, so nothing runs out of its box */
+@media(max-width:599px){.singles{grid-auto-rows:minmax(8.5rem,auto)}}
+
+/* gate: no services row and no buttons. Under the headline, the lead and the hint sit small on the left edge, like the headline */
+@media(min-width:860px){#gate{grid-template-columns:minmax(0,1fr)!important}}
+#gate>.he{border-top:0!important;padding-top:0!important;margin:clamp(1.25rem,2.5vw,2rem) auto 0 0!important;max-width:40rem!important;width:auto!important;text-align:left!important;font-size:clamp(1.05rem,1.4vw,1.3rem)!important;line-height:1.5!important;text-wrap:balance}
+#gate>.hint{margin:.6rem auto 0 0!important;text-align:left!important;justify-self:auto}
