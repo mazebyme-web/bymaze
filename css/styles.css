@@ -671,3 +671,7 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
   .sgl-hint{position:absolute;left:1.25rem;bottom:1rem;color:var(--sand)}
   .sgl-stage:hover .sgl-hint{color:var(--ink)}
 }
+/* gate: the Hebrew lead sits right under the headline, and a rule closes the section under the hint, like the other rooms */
+#gate>.reveal-wrap{padding-bottom:0}
+#gate>.he{margin-top:0!important}
+#gate>.hint{width:100%;max-width:none!important;justify-self:stretch!important;margin:.5rem 0 0!important;padding-bottom:1.5rem;border-bottom:1px solid var(--umber)}
