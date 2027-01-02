@@ -634,3 +634,8 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 @media(min-width:860px){#gate{grid-template-columns:minmax(0,1fr)!important}}
 #gate>.he{border-top:0!important;padding-top:0!important;margin:clamp(1.25rem,2.5vw,2rem) auto 0 0!important;max-width:40rem!important;width:auto!important;text-align:left!important;font-size:clamp(1.05rem,1.4vw,1.3rem)!important;line-height:1.5!important;text-wrap:balance}
 #gate>.hint{margin:.6rem auto 0 0!important;text-align:left!important;justify-self:auto}
+
+/* gate: the Hebrew lead sits right under the headline, and a rule closes the section under the hint, like the other rooms */
+#gate>.reveal-wrap{padding-bottom:0}
+#gate>.he{margin-top:0!important}
+#gate>.hint{width:100%;max-width:none!important;justify-self:stretch!important;margin:.5rem 0 0!important;padding-bottom:1.5rem;border-bottom:1px solid var(--umber)}
