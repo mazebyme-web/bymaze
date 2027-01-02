@@ -512,7 +512,7 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 @media(max-width:860px){.run{grid-template-columns:1fr}}
 /* ---- THE MAKER ---- */
 .maker{position:relative;margin:0;overflow:hidden;background:#B9B4AA}
-.maker>img{display:block;width:100%;height:auto;aspect-ratio:1786/1334;object-fit:cover}
+.maker>img{display:block;width:100%;height:auto;aspect-ratio:1786/1020;object-fit:cover;object-position:50% 72%} /* trims the empty wall above the head and the floor under the stool */
 .maker::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(236,232,225,.62) 0%,rgba(236,232,225,.38) 40%,rgba(236,232,225,0) 58%);pointer-events:none}
 .maker-txt{position:absolute;z-index:1;top:0;bottom:0;right:0;width:47%;padding:clamp(2rem,5vw,4.5rem) clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.1rem;color:#2B2F30;text-align:right}
 .mk-name{margin:-.4rem 0 .3rem;font:500 1.2rem/1.4 var(--font);color:#2B2F30}
@@ -528,6 +528,8 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 .mk-tools li{font:600 .9rem/1 var(--font);padding:.55rem .8rem;border:1px solid rgba(43,47,48,.45);color:#2B2F30}
 .mk-ig{align-self:flex-start}
 
+/* THE MAKER · narrow desktop: a little taller, so the text keeps its margins */
+@media(min-width:861px) and (max-width:1100px){.maker>img{aspect-ratio:1786/1180;object-position:50% 80%}}
 /* THE MAKER · phone and tablet: the photo on top, the text under it */
 @media(max-width:860px){
   .maker{background:#E9E5DE}
