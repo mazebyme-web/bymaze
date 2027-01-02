@@ -722,7 +722,8 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 .tbl-card.cta{cursor:pointer}
 .tbl-card.cta .tbl-face{background:linear-gradient(145deg,rgba(188,98,51,.55),rgba(188,98,51,.22));border-color:rgba(242,237,227,.22);justify-content:space-between;padding:14px}
 .tbl-card.cta .tech{color:var(--ink)}
-.tbl-card.cta strong{font-weight:900;font-size:clamp(18px,1.7vw,24px);line-height:1.05}
+.tbl-card.cta strong{font-weight:900;font-size:clamp(15px,1.45vw,22px);line-height:1.05}
+@media(max-width:1200px) and (min-width:760px){.tbl-card.cta .tech{font-size:10px;letter-spacing:.1em}.tbl-card.cta .face{padding:10px}.tbl-ask{font-size:13px}}
 .tbl-ask{font:var(--t-ui-he);text-align:left}
 .tbl-cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;padding:.45rem .7rem;border-radius:999px;background:var(--ink);color:#2B2F30;font-weight:800;font-size:11px;letter-spacing:.12em;white-space:nowrap;transform:translate(-50%,-50%) scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .tbl-cursor.on{transform:translate(14px,14px) scale(1)}
