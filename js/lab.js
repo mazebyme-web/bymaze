@@ -88,14 +88,22 @@
     btn.textContent = 'עוד סיבוב'; ov.hidden = false; btn.focus();
   }
   function say(txt) { pop.textContent = txt; pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
-  var SPEED = 24; // cells per second for the drawn square
+  var SPEED = 40; // cells per second for the drawn square
   function open(c, bit) { return st.g[c] & bit; }
-  // one input moves one cell; the drawn square catches up fast
+  // one input runs along the corridor, through its turns, and stops where there is a choice, a dead end or the door
+  var DIRS = [[0, -1, 1, 4], [1, 0, 2, 8], [0, 1, 4, 1], [-1, 0, 8, 2]]; // dx, dy, exit bit, the bit on the other side
   function move(dx, dy) {
     if (!st || st.dead) return;
     var n = st.n, bit = dx === 1 ? 2 : dx === -1 ? 8 : dy === 1 ? 4 : 1;
     if (!open(st.y * n + st.x, bit)) { st.shake = 4; return; }
-    st.x += dx; st.y += dy; st.trail.push([st.x, st.y]); st.q.push([st.x, st.y]);
+    for (var guard = 0; guard < n * n; guard++) {
+      st.x += dx; st.y += dy; st.trail.push([st.x, st.y]); st.q.push([st.x, st.y]);
+      if (st.x === 0 && st.y === n - 1) break;
+      var back = dx === 1 ? 8 : dx === -1 ? 2 : dy === 1 ? 1 : 4, c = st.y * n + st.x, exits = [];
+      for (var i = 0; i < 4; i++) if (DIRS[i][2] !== back && open(c, DIRS[i][2])) exits.push(DIRS[i]);
+      if (exits.length !== 1) break;
+      dx = exits[0][0]; dy = exits[0][1];
+    }
     if (st.x === 0 && st.y === n - 1) { // the door
       var took = st.clock - st.t0, bonus = Math.round(n * 1.1) + (st.door >= 1 ? 5 : 0); // time grows with the maze; +5 from the third maze on
       if (took < n * 0.55) { bonus += 3; say('+' + bonus + ' · מהיר!'); } else say('+' + bonus + ' שניות');
