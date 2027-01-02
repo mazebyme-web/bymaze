@@ -73,7 +73,7 @@
   }
   function level(k) {
     var n = Math.min(6 + k * 2, 30);
-    st.n = n; st.g = gen(n); st.x = n - 1; st.y = 0; st.px = st.x; st.py = st.y; st.trail = [[st.x, st.y]]; st.t0 = st.clock;
+    st.n = n; st.g = gen(n); st.x = n - 1; st.y = 0; st.px = st.x; st.py = st.y; st.trail = [[st.x, st.y]]; st.q = []; st.t0 = st.clock;
   }
   function start() {
     st = { door: 0, clock: 0, time: 15, flash: 0, shake: 0 };
@@ -88,11 +88,14 @@
     btn.textContent = 'עוד סיבוב'; ov.hidden = false; btn.focus();
   }
   function say(txt) { pop.textContent = txt; pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
+  var SPEED = 24; // cells per second for the drawn square
+  function open(c, bit) { return st.g[c] & bit; }
+  // one input moves one cell; the drawn square catches up fast
   function move(dx, dy) {
     if (!st || st.dead) return;
-    var n = st.n, c = st.y * n + st.x, bit = dx === 1 ? 2 : dx === -1 ? 8 : dy === 1 ? 4 : 1;
-    if (!(st.g[c] & bit)) { st.shake = 4; return; }
-    st.x += dx; st.y += dy; st.trail.push([st.x, st.y]);
+    var n = st.n, bit = dx === 1 ? 2 : dx === -1 ? 8 : dy === 1 ? 4 : 1;
+    if (!open(st.y * n + st.x, bit)) { st.shake = 4; return; }
+    st.x += dx; st.y += dy; st.trail.push([st.x, st.y]); st.q.push([st.x, st.y]);
     if (st.x === 0 && st.y === n - 1) { // the door
       var took = st.clock - st.t0, bonus = Math.round(n * 1.1) + (st.door >= 1 ? 5 : 0); // time grows with the maze; +5 from the third maze on
       if (took < n * 0.55) { bonus += 3; say('+' + bonus + ' · מהיר!'); } else say('+' + bonus + ' שניות');
@@ -103,8 +106,13 @@
   function loop(ts) {
     var dt = Math.min(.05, (ts - last) / 1000); last = ts;
     st.clock += dt; st.time -= dt;
-    var k = reduce ? 1 : 1 - Math.pow(.0001, dt);
-    st.px += (st.x - st.px) * k; st.py += (st.y - st.py) * k;
+    // the drawn square follows the cells it passed, quickly
+    var stepLeft = reduce ? 1e9 : SPEED * dt;
+    while (st.q.length && stepLeft > 0) {
+      var t = st.q[0], ddx = t[0] - st.px, ddy = t[1] - st.py, d = Math.abs(ddx) + Math.abs(ddy);
+      if (d <= stepLeft) { st.px = t[0]; st.py = t[1]; stepLeft -= d; st.q.shift(); }
+      else { st.px += Math.sign(ddx) * Math.min(stepLeft, Math.abs(ddx)); st.py += Math.sign(ddy) * Math.min(stepLeft, Math.abs(ddy)); stepLeft = 0; }
+    }
     st.flash = Math.max(0, st.flash - dt * 2.5); st.shake = Math.max(0, st.shake - dt * 30);
     elTime.textContent = Math.max(0, st.time).toFixed(1);
     elTime.classList.toggle('low', st.time < 5);
@@ -142,7 +150,7 @@
     ctx.restore();
     if (st.flash) { ctx.fillStyle = 'rgba(242,237,227,' + (st.flash * .35) + ')'; ctx.fillRect(0, 0, W, W); }
   }
-  function idle() { st = { n: 8, g: gen(8), x: 7, y: 0, px: 7, py: 0, trail: [[7, 0]], dead: true }; draw(); st = null; }
+  function idle() { st = { n: 8, g: gen(8), x: 7, y: 0, px: 7, py: 0, trail: [[7, 0]], q: [], dead: true }; draw(); st = null; }
 
   var KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
   cv.addEventListener('keydown', function (e) {
