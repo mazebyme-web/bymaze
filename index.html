@@ -84,13 +84,18 @@
     <button type="button" data-f="print" aria-pressed="false">דפוס</button>
   </div>
   <ul id="grid" class="grid"></ul>
-  <ul id="singles" class="grid singles" aria-label="SINGLES">
-    <li class="sg-head">
-      <p class="tech">SINGLES</p>
-      <p class="sg-ttl">One job.<br>Done right.</p>
-      <p class="sg-he" lang="he" dir="rtl">עבודות נקודתיות: תוצר אחד וממוקד, בלי מיתוג שלם.</p>
-    </li>
-  </ul>
+  <!-- SINGLES: small one-deliverable jobs. A list on the left; the stage on the right shows the one under the pointer -->
+  <div class="sgl" id="sgl">
+    <div class="sgl-side">
+      <div class="sgl-head">
+        <p class="tech">SINGLES</p>
+        <p class="sg-ttl">One job. Done right.</p>
+        <p class="sg-he" lang="he" dir="rtl">עבודות נקודתיות: תוצר אחד וממוקד, בלי מיתוג שלם.</p>
+      </div>
+      <ul id="singles" class="sgl-list" aria-label="SINGLES"></ul>
+    </div>
+    <button type="button" class="sgl-stage" id="sgl-stage" aria-hidden="true" tabindex="-1"><span class="sgl-fig"><img alt="" decoding="async"></span><span class="tech sgl-hint">CLICK TO OPEN ↗</span></button>
+  </div>
   <p id="arch-empty" class="note" lang="he" dir="rtl" hidden>עוד אין כאן פרויקטים. <button type="button" class="lnk" data-f="all">להצגת כל הפרויקטים</button></p>
 </section>
 
