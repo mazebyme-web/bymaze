@@ -88,17 +88,17 @@
     btn.textContent = 'עוד סיבוב'; ov.hidden = false; btn.focus();
   }
   function say(txt) { pop.textContent = txt; pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
-  var SPEED = 40; // cells per second for the drawn square
+  var SPEED = 16; // cells per second for the drawn square
   function open(c, bit) { return st.g[c] & bit; }
-  // one input runs along the corridor, through its turns, and stops where there is a choice, a dead end or the door
+  // one cell per press or drag; holding keeps moving (HOLD). run=true would follow the corridor to the next junction (not used).
   var DIRS = [[0, -1, 1, 4], [1, 0, 2, 8], [0, 1, 4, 1], [-1, 0, 8, 2]]; // dx, dy, exit bit, the bit on the other side
-  function move(dx, dy) {
-    if (!st || st.dead) return;
+  function move(dx, dy, run, quiet) {
+    if (!st || st.dead) return false;
     var n = st.n, bit = dx === 1 ? 2 : dx === -1 ? 8 : dy === 1 ? 4 : 1;
-    if (!open(st.y * n + st.x, bit)) { st.shake = 4; return; }
+    if (!open(st.y * n + st.x, bit)) { if (!quiet) st.shake = 4; return false; }
     for (var guard = 0; guard < n * n; guard++) {
       st.x += dx; st.y += dy; st.trail.push([st.x, st.y]); st.q.push([st.x, st.y]);
-      if (st.x === 0 && st.y === n - 1) break;
+      if (!run || (st.x === 0 && st.y === n - 1)) break;
       var back = dx === 1 ? 8 : dx === -1 ? 2 : dy === 1 ? 1 : 4, c = st.y * n + st.x, exits = [];
       for (var i = 0; i < 4; i++) if (DIRS[i][2] !== back && open(c, DIRS[i][2])) exits.push(DIRS[i]);
       if (exits.length !== 1) break;
@@ -110,6 +110,7 @@
       st.time += bonus; st.door++; st.flash = 1; elDoor.textContent = String(st.door).padStart(2, '0');
       level(st.door);
     }
+    return true;
   }
   function loop(ts) {
     var dt = Math.min(.05, (ts - last) / 1000); last = ts;
@@ -161,16 +162,38 @@
   function idle() { st = { n: 8, g: gen(8), x: 7, y: 0, px: 7, py: 0, trail: [[7, 0]], q: [], dead: true }; draw(); st = null; }
 
   var KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+  var HOLD = 85, held = null, holdT = 0; // ms between cells while a key is held
+  function stopHold() { clearInterval(holdT); held = null; }
   cv.addEventListener('keydown', function (e) {
     var k = KEYS[e.key] || KEYS[e.key.toLowerCase()];
-    if (k && st && !st.dead) { e.preventDefault(); move(k[0], k[1]); }
+    if (!k || !st || st.dead) return;
+    e.preventDefault();
+    if (e.repeat) return;            // the browser's own repeat is slower and uneven; ours runs below
+    stopHold(); held = e.key.toLowerCase();
+    move(k[0], k[1], false);
+    holdT = setInterval(function () { if (!st || st.dead) return stopHold(); move(k[0], k[1], false, true); }, HOLD);
   });
-  var sx = 0, sy = 0;
-  cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; cv.focus(); });
-  cv.addEventListener('pointerup', function (e) {
+  cv.addEventListener('keyup', function (e) { if (held === e.key.toLowerCase()) stopHold(); });
+  cv.addEventListener('blur', stopHold);
+  // touch and mouse: drag to steer. Crossing 18px moves one cell; keeping the finger down keeps moving
+  // that way, one cell every HOLD ms; dragging another way turns; lifting stops.
+  var sx = 0, sy = 0, down = false, pdir = null, pT = 0;
+  function steer(d) {
+    if (pdir && pdir[0] === d[0] && pdir[1] === d[1]) return;
+    clearInterval(pT); pdir = d;
+    move(d[0], d[1], false);
+    pT = setInterval(function () { if (!st || st.dead || !down) { clearInterval(pT); return; } move(d[0], d[1], false, true); }, HOLD);
+  }
+  function release() { down = false; pdir = null; clearInterval(pT); }
+  cv.addEventListener('pointerdown', function (e) { down = true; pdir = null; sx = e.clientX; sy = e.clientY; cv.focus(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+  cv.addEventListener('pointermove', function (e) {
+    if (!down || !st || st.dead) return;
     var dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-    Math.abs(dx) > Math.abs(dy) ? move(dx > 0 ? 1 : -1, 0) : move(0, dy > 0 ? 1 : -1);
+    steer(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]);
+    sx = e.clientX; sy = e.clientY; // the next turn is measured from here
   });
+  cv.addEventListener('pointerup', release);
+  cv.addEventListener('pointercancel', release);
   btn.addEventListener('click', start);
   addEventListener('resize', size);
   size();
