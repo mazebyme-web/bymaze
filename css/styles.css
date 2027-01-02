@@ -598,3 +598,7 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
 /* the service note takes space only once a service is chosen (no empty band above the buttons) */
 #gate .ix-out:empty{min-height:0}
 @media(max-width:859px){#gate .ix-out:empty{display:none}}
+
+/* gate → archive: a shorter jump (about 90px from the hint to N° 002) */
+#gate{padding-bottom:1rem}
+#archive{padding-top:2rem}
