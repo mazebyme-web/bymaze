@@ -735,3 +735,16 @@ main{gap:clamp(1.5rem,3vw,2.5rem)}
   .tbl-card .tbl-sub{display:none}
 }
 @media(hover:none){.tbl-cursor{display:none}}
+
+/* ==== full projects open in the SINGLES window: their case page scrolls inside it ==== */
+.case.lb.pg .case-in{width:min(100%,1240px);height:100%;max-height:none;overflow:hidden;padding:0;display:flex;flex-direction:column}
+.case.lb.pg .case-in>#case-body{display:flex;flex-direction:column;flex:1;min-height:0;gap:0}
+.case.lb.pg .close{top:0;height:52px;display:flex;align-items:center}
+.pg-top{height:52px;flex:none;display:flex;align-items:center;justify-content:flex-start;gap:1.5rem;padding:0 clamp(1rem,3vw,2rem);border-bottom:1px solid #3A3632;direction:ltr}
+.pg-n{color:var(--sand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-full{color:var(--sand);white-space:nowrap;margin-right:auto;margin-left:0}
+.pg-full:hover{color:var(--ink)}
+.case.lb.pg .pg-top{padding-right:calc(clamp(1rem,3vw,2rem) + 11rem)}
+.pg-frame{flex:1;min-height:0;width:100%;border:0;display:block;background:var(--bg)}
+@media(max-width:599px){.case.lb.pg{padding:.5rem}.pg-n{display:none}.case.lb.pg .pg-top{padding-right:10rem}}
+#archive{isolation:isolate}

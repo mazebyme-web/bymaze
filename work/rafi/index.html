@@ -418,6 +418,7 @@ figcaption{font:500 14px/20px var(--rafi);color:var(--muted)}
   .sh2 h3{font-size:19px}
 }
 </style>
+<script>if(window.top!==window.self)document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 
@@ -821,5 +822,15 @@ const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.addEventListener('click',e=>{const i=e.target.closest('.phone img,.types img,.sheet img,.cards img,.spec>img,.sws img,.dirs-row img');if(i){li.src=i.src.replace(/\/img\//,'/img/');li.alt=i.alt;lb.classList.add('on')}else if(e.target.closest('#lb'))lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
+<script>
+/* opened inside the site's project window (?embed=1): no own top bar, links steer the site around it */
+(function(){if(window.top===window.self)return;var T=window.top;document.documentElement.classList.add('embed');
+var ids={'law-firm':1,pub:1,rafi:1};
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||a.target==='_blank')return;var h=a.getAttribute('href');
+if(h.indexOf('../../')===0){e.preventDefault();T.location.hash=h.slice(6).replace(/^[^#]*/,'')||'#archive';return}
+var m=h.match(/^\.\.\/([\w-]+)\/?$/);if(m&&ids[m[1]]){e.preventDefault();T.location.hash='#project-'+m[1]}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('#lb.on'))T.location.hash='#archive'});})();
+</script>
+<style>.embed header.bar{display:none}</style>
 </body>
 </html>

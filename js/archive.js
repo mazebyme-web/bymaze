@@ -226,9 +226,22 @@
     body.appendChild(top); body.appendChild(stage); body.appendChild(foot);
   }
 
+  // full projects open like the SINGLES window: their own case page, scrolling inside the window
+  function framePage(p) {
+    $('#h-case').textContent = p.title;
+    var top = el('div', 'pg-top');
+    top.appendChild(el('span', 'tech pg-n', p.n + ' / ' + (p.label || '').toUpperCase()));
+    var full = he('a', 'tech pg-full', 'לעמוד המלא ↗'); full.href = p.page; top.appendChild(full);
+    var f = document.createElement('iframe');
+    f.className = 'pg-frame'; f.title = p.title; f.src = p.page + (p.page.indexOf('?') < 0 ? '?' : '&') + 'embed=1';
+    f.addEventListener('load', function () { try { f.contentWindow.focus(); } catch (e) {} });
+    body.appendChild(top); body.appendChild(f);
+  }
   function render(p) {
     body.textContent = '';
-    overlay.classList.toggle('lb', !!p.single);
+    overlay.classList.toggle('lb', !!(p.single || p.page));
+    overlay.classList.toggle('pg', !!p.page);
+    if (p.page) { framePage(p); return; }
     if (p.single) { lightbox(p); return; }
     $('#h-case').textContent = p.title;
     body.appendChild(el('p', 'tech case-label', p.n + ' / ' + p.label.toUpperCase()));
@@ -362,7 +375,6 @@
     if (m) {
       var id = decodeURIComponent(m[1]);
       var p = P.filter(function (x) { return x.id === id && !x.soon; })[0];
-      if (p && p.page) { location.replace(p.page); return; } // projects with their own page (e.g. Rafi)
       if (p) { open(p); return; }
       history.replaceState(null, '', '#archive');
     }
