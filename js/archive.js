@@ -147,8 +147,48 @@
     });
     return wrap;
   }
+  // SINGLES: a lightbox with the work itself, one caption line, format switch, arrows between singles
+  function lightbox(p) {
+    var S = P.filter(function (x) { return x.single && !x.soon; }), i = S.indexOf(p);
+    var views = p.lightbox && p.lightbox.length ? p.lightbox : [p.cover || p.hero || (p.images || [])[0]].filter(Boolean);
+    var top = el('p', 'tech lb-count', 'SINGLES · ' + (i + 1) + ' / ' + S.length);
+    var stage = el('div', 'lb-stage');
+    function arrow(cls, lbl, to, d) {
+      var a = el('a', 'lb-arrow ' + cls); a.setAttribute('aria-label', lbl);
+      a.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+      if (to) a.href = '#project-' + encodeURIComponent(to.id); else { a.setAttribute('aria-disabled', 'true'); a.classList.add('off'); }
+      return a;
+    }
+    var prev = arrow('lb-prev', 'העבודה הקודמת', S.length > 1 ? S[(i - 1 + S.length) % S.length] : null, 'M15 4 L7 12 L15 20');
+    var next = arrow('lb-next', 'העבודה הבאה', S.length > 1 ? S[(i + 1) % S.length] : null, 'M9 4 L17 12 L9 20');
+    var fig = el('figure', 'lb-fig'), im = img(views[0].src, views[0].alt); im.loading = 'eager'; fig.appendChild(im);
+    stage.appendChild(prev); stage.appendChild(fig); stage.appendChild(next);
+    var foot = el('div', 'lb-foot');
+    var cap = el('div', 'lb-cap');
+    cap.appendChild(el('strong', 'lb-ttl', p.title));
+    if (p.caption || p.desc) cap.appendChild(he('p', 'lb-txt', p.caption || p.desc));
+    foot.appendChild(cap);
+    function fit(v) { fig.style.setProperty('--ar', v.w && v.h ? v.w + '/' + v.h : 'auto'); fig.classList.toggle('narrow', !!(v.w && v.h && v.w / v.h < 2)); }
+    fit(views[0]);
+    if (views.length > 1) {
+      var sw = el('div', 'lb-sw'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'פורמט');
+      views.forEach(function (v, k) {
+        var b = el('button', 'lb-fmt', v.label); b.type = 'button'; b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          im.src = v.src; im.alt = v.alt || ''; fit(v);
+          $$('.lb-fmt', sw).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        });
+        sw.appendChild(b);
+      });
+      foot.appendChild(sw);
+    }
+    body.appendChild(top); body.appendChild(stage); body.appendChild(foot);
+  }
+
   function render(p) {
     body.textContent = '';
+    overlay.classList.toggle('lb', !!p.single);
+    if (p.single) { lightbox(p); return; }
     $('#h-case').textContent = p.title;
     body.appendChild(el('p', 'tech case-label', p.n + ' / ' + p.label.toUpperCase()));
     // opening image

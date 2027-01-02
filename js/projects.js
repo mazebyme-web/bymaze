@@ -11,7 +11,9 @@
              L  7 columns x 4 rows     M  5 columns x 2 rows     S  3 columns x 2 rows
              Mix sizes so the archive stays uneven. Without size: A,C -> M, B,D -> S.
    n:      number shown on the card and in the case file
-   single: true -> shown in the SINGLES row under the main projects (a small, one-deliverable job)
+   single: true -> shown in the SINGLES row under the main projects (a small, one-deliverable job).
+             It opens as a lightbox, not a case file: lightbox [{ label, src, alt, w, h }] (one view per format)
+             and caption (one Hebrew line). Without lightbox the cover is shown.
    hidden: true  -> not shown anywhere (the entry is kept for later)
    cover:  { src, alt, pos } -> image of the archive card (1600x800). pos is optional, e.g. '50% 30%'.
            fit: 'contain' -> show the whole image on a dark background instead of cropping it (small banners, screens).
@@ -179,6 +181,12 @@ window.MAZE_PROJECTS = [
     ],
     cover: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
     hero: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
+    // SINGLES lightbox: the work itself, one view per format (the first one opens)
+    lightbox: [
+      { label: 'DESKTOP 1000×300', src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים', w: 1000, h: 300 },
+      { label: 'MOBILE 320×200', src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', w: 320, h: 200 }
+    ],
+    caption: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, באתר המשפטי פוסטה.',
     facts: [
       { k: 'CLIENT', v: 'אברהם ג׳אן' },
       { k: 'PLACEMENT', v: 'פוסטה' },
