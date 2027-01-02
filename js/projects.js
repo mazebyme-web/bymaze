@@ -11,6 +11,7 @@
              L  7 columns x 4 rows     M  5 columns x 2 rows     S  3 columns x 2 rows
              Mix sizes so the archive stays uneven. Without size: A,C -> M, B,D -> S.
    n:      number shown on the card and in the case file
+   single: true -> shown in the SINGLES row under the main projects (a small, one-deliverable job)
    hidden: true  -> not shown anywhere (the entry is kept for later)
    cover:  { src, alt, pos } -> image of the archive card (1600x800). pos is optional, e.g. '50% 30%'.
            fit: 'contain' -> show the whole image on a dark background instead of cropping it (small banners, screens).
@@ -90,7 +91,22 @@ window.MAZE_PROJECTS = [
     notes: ['Client name only after written approval. Then title: "Israela Hailu · Full identity"', 'Add: logo grid, color/type board, content posts, email signature, client folder']
   },
   {
-    id: 'rafi', n: '02', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
+    id: 'pub', n: '02', type: 'A', size: 'M', cats: ['branding', 'print'], services: [1, 5],
+    title: 'Pub HaTachana · Brand identity',
+    page: 'work/pub/', // full case page; the archive opens it instead of the case file
+    label: 'Branding · Logo · Menu',
+    desc: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד: שלוש סקיצות, לוגו אחד, ותפריט שבנוי כמו מפת קווים.',
+    lead: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד שעבר לקונספט חדש.',
+    cover: { src: 'assets/projects/pub/00-cover.webp', alt: 'הלוגו של פאב התחנה ליד צילום מהפאב, שבו הלוגו תלוי על הקיר' },
+    facts: [],
+    sections: [],
+    images: [],
+    deliverables: ['3 logo sketches', 'Logo & color versions', 'Staff version', 'Color palette', 'Menu'],
+    client: 'פאב התחנה',
+    notes: ['The owner approved showing the project under its name', 'The menu was designed together with an AI tool']
+  },
+  {
+    id: 'rafi', n: '03', type: 'A', size: 'M', cats: ['branding', 'digital'], services: [1, 3],
     title: 'Rafi · Brand & app',
     page: 'work/rafi/', // full case page; the archive opens it instead of the case file
     label: 'Own product · Naming · Character · Web app',
@@ -141,21 +157,6 @@ window.MAZE_PROJECTS = [
     ]
   },
   {
-    id: 'pub', n: '03', type: 'A', size: 'M', cats: ['branding', 'print'], services: [1, 5],
-    title: 'Pub HaTachana · Brand identity',
-    page: 'work/pub/', // full case page; the archive opens it instead of the case file
-    label: 'Branding · Logo · Menu',
-    desc: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד: שלוש סקיצות, לוגו אחד, ותפריט שבנוי כמו מפת קווים.',
-    lead: 'לוגו ותפריט לפאב התחנה, פאב קהילתי בלוד שעבר לקונספט חדש.',
-    cover: { src: 'assets/projects/pub/00-cover.webp', alt: 'הלוגו של פאב התחנה ליד צילום מהפאב, שבו הלוגו תלוי על הקיר' },
-    facts: [],
-    sections: [],
-    images: [],
-    deliverables: ['3 logo sketches', 'Logo & color versions', 'Staff version', 'Color palette', 'Menu'],
-    client: 'פאב התחנה',
-    notes: ['The owner approved showing the project under its name', 'The menu was designed together with an AI tool']
-  },
-  {
     id: 'door-sticker', n: '02', type: 'B', cats: ['print'], hidden: true,
     title: 'Glass door sticker',
     label: 'Print · Door graphic',
@@ -165,7 +166,7 @@ window.MAZE_PROJECTS = [
     notes: ['Hidden until there are photos. A real photo of the sticker on the door works better than a mockup']
   },
   {
-    id: 'law-banner', n: '04', type: 'B', size: 'S', cats: ['digital'], services: [],
+    id: 'law-banner', n: '04', type: 'B', size: 'S', single: true, cats: ['digital'], services: [],
     title: 'Traffic law office · Banner set',
     label: 'Digital · Banner · Desktop & mobile',
     desc: 'באנר מתחלף למשרד עורכי הדין אברהם ג׳אן, שרץ באתר המשפטי פוסטה.',

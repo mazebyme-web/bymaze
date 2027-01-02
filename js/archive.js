@@ -49,27 +49,32 @@
     li.appendChild(box);
     return li;
   }
-  P.forEach(function (p) { grid.appendChild(tile(p)); });
+  // main projects go in the grid; small one-deliverable jobs (single: true) go in the SINGLES row
+  var singles = $('#singles') || grid;
+  P.forEach(function (p) { (p.single ? singles : grid).appendChild(tile(p)); });
 
-  // closing tile: an invitation to start a project (fills the grid, leads to the form)
+  // closing tile: an invitation to start a project (ends the SINGLES row, leads to the form)
   var cta = el('li', 'tile tD cta'); cta.dataset.cats = 'branding digital print';
   var ca = el('a', 'cta-box'); ca.href = '#cform';
   ca.appendChild(el('span', 'tech', 'YOUR PROJECT'));
   ca.appendChild(el('strong', 'cta-ttl', 'Let’s make yours.'));
   ca.appendChild(he('span', 'cta-he', 'הפרויקט הבא יכול להיות שלכם ←'));
-  cta.appendChild(ca); grid.appendChild(cta);
+  cta.appendChild(ca); singles.appendChild(cta);
+  // SINGLES row on desktop: the heading cell, the singles and the invitation share one row of 12 columns
+  var cells = $$('#singles > li').length;
+  if (singles !== grid) singles.style.setProperty('--sg-span', 12 % cells === 0 && cells <= 4 ? 12 / cells : 3);
 
   // ---- filters
   var count = $('#arch-count'), empty = $('#arch-empty');
   function filter(f) {
     var n = 0;
-    $$('.tile', grid).forEach(function (t) {
+    $$('#grid .tile, #singles .tile').forEach(function (t) {
       var show = f === 'all' || t.dataset.cats.split(' ').indexOf(f) > -1;
       t.hidden = !show;
       if (show) { if (!t.classList.contains('soon') && !t.classList.contains('cta')) n++; t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
     });
     $$('.filters [data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
-    empty.hidden = $$('.tile:not([hidden])', grid).length > 0;
+    empty.hidden = $$('#grid .tile:not([hidden]), #singles .tile:not([hidden])').length > 0;
     var HE = { branding: 'מיתוג', digital: 'דיגיטל', print: 'דפוס' };
     count.textContent = (n === 1 ? 'פרויקט אחד' : n + ' פרויקטים') + (f === 'all' ? '' : ' · ' + HE[f]);
   }
@@ -203,7 +208,7 @@
   var closing = false;
   function open(p) {
     render(p);
-    opener = $('button[data-id="' + p.id + '"]', grid);
+    opener = $('#grid button[data-id="' + p.id + '"], #singles button[data-id="' + p.id + '"]');
     closing = false;
     if (overlay.hidden) M().caseOpen(overlay, opener ? opener.getBoundingClientRect() : null);
     document.body.style.overflow = 'hidden'; overlay.scrollTop = 0;
@@ -222,10 +227,12 @@
     });
   }
 
-  grid.addEventListener('click', function (e) {
+  function openTile(e) {
     var b = e.target.closest('button[data-id]'); if (!b) return;
     location.hash = '#project-' + encodeURIComponent(b.dataset.id);
-  });
+  }
+  grid.addEventListener('click', openTile);
+  if (singles !== grid) singles.addEventListener('click', openTile);
   document.addEventListener('keydown', function (e) {
     if (overlay.hidden || closing) return;
     if (e.key === 'Escape') { leave(); }
