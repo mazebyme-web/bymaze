@@ -311,7 +311,7 @@
   var closing = false;
   function open(p) {
     render(p);
-    opener = $('#grid button[data-id="' + p.id + '"], #singles button[data-id="' + p.id + '"]');
+    opener = $('.tbl-card[data-id="' + p.id + '"], #grid button[data-id="' + p.id + '"], #singles button[data-id="' + p.id + '"]');
     closing = false;
     if (overlay.hidden) M().caseOpen(overlay, opener ? opener.getBoundingClientRect() : null);
     document.body.style.overflow = 'hidden'; overlay.scrollTop = 0;
