@@ -49,9 +49,30 @@
     li.appendChild(box);
     return li;
   }
-  // main projects go in the grid; small one-deliverable jobs (single: true) go in the SINGLES row
+  // main projects: editorial rows (image + text, alternating sides); fallback to tiles without #singles
+  function row(p, i) {
+    var li = el('li', 'tile row' + (i % 2 ? ' flip' : '')); li.dataset.cats = p.cats.join(' ');
+    var b = el('button'); b.type = 'button'; b.dataset.id = p.id; b.setAttribute('aria-label', 'פתיחת פרויקט ' + p.n + ': ' + p.title);
+    var v = el('span', 'r-vis');
+    var c = p.cover || (p.tile || [])[0] || (p.images || [])[0];
+    if (c) { var im = img(c.src, c.alt); if (c.pos) im.style.objectPosition = c.pos; v.appendChild(im); }
+    var t = el('span', 'r-txt');
+    t.appendChild(el('span', 'r-n', p.n));
+    t.appendChild(el('small', 'tech', p.cats.join(' · ').toUpperCase()));
+    t.appendChild(el('strong', 'r-ttl', p.title));
+    if (p.desc) t.appendChild(he('span', 'r-desc', p.desc));
+    t.appendChild(he('span', 'r-go', 'לפרויקט ←'));
+    b.appendChild(v); b.appendChild(t); li.appendChild(b);
+    return li;
+  }
+  // small one-deliverable jobs (single: true) go in the SINGLES row
   var singles = $('#singles') || grid;
-  P.forEach(function (p) { (p.single ? singles : grid).appendChild(tile(p)); });
+  if (singles !== grid) grid.classList.add('rows');
+  var ri = 0;
+  P.forEach(function (p) {
+    if (p.single) singles.appendChild(tile(p));
+    else grid.appendChild(singles !== grid && !p.soon ? row(p, ri++) : tile(p));
+  });
 
   // closing tile: an invitation to start a project (ends the SINGLES row, leads to the form)
   var cta = el('li', 'tile tD cta'); cta.dataset.cats = 'branding digital print';
@@ -61,8 +82,9 @@
   ca.appendChild(he('span', 'cta-he', 'הפרויקט הבא יכול להיות שלכם ←'));
   cta.appendChild(ca); singles.appendChild(cta);
   // SINGLES row on desktop: the heading cell, the singles and the invitation share one row of 12 columns
-  var cells = $$('#singles > li').length;
-  if (singles !== grid) singles.style.setProperty('--sg-span', 12 % cells === 0 && cells <= 4 ? 12 / cells : 3);
+  // heading 3 columns, invitation 3, the singles share the 6 between them (one single: 6, more: 3 each)
+  var nS = $$('#singles > .tile:not(.cta)').length;
+  if (singles !== grid) singles.style.setProperty('--sg-tile', nS <= 1 ? 6 : 3);
 
   // ---- filters
   var count = $('#arch-count'), empty = $('#arch-empty');

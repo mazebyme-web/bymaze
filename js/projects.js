@@ -177,7 +177,7 @@ window.MAZE_PROJECTS = [
         { src: 'assets/projects/law-banner/desktop.gif', alt: 'הבאנר בגרסת דסקטופ, שני פריימים מתחלפים', width: 'l' },
         { src: 'assets/projects/law-banner/mobile.gif', alt: 'הבאנר בגרסת מובייל, שני פריימים מתחלפים', width: 's' } ] }
     ],
-    cover: { src: 'assets/projects/law-banner/tile-mobile-1.webp', alt: 'פריים ראשון של הבאנר, מובייל', fit: 'contain' },
+    cover: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
     hero: { src: 'assets/projects/law-banner/tile-desktop-1.webp', alt: 'פריים ראשון של הבאנר, דסקטופ', fit: 'contain' },
     facts: [
       { k: 'CLIENT', v: 'אברהם ג׳אן' },
